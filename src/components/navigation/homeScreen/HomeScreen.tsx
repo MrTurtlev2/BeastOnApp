@@ -120,10 +120,11 @@ export default function HomeScreen() {
 
     const renderExerciseItem = useCallback(
         ({item}: {item: IExercise}) => (
-            <ExerciseBar exerciseName={item?.name} onPress={() => navigateToExercise(item)} containerStyle={{marginHorizontal: 25}} />
+            <ExerciseBar exercise={item} onPress={() => navigateToExercise(item)} containerStyle={{marginHorizontal: 25}} />
         ),
         [],
     );
+
     return (
         <Layout hasBurger>
             <SyncDebugModal />

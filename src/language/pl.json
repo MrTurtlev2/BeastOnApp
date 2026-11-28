@@ -72,5 +72,6 @@
   "startTrainingAdventure": "Zacznij swoją przygodę z treningiem",
   "pickExistingPlan": "Wybierz stworzony wcześniej plan",
   "noPlansYet": "Nie masz jeszcze żadnych planów",
-  "createFirstTrainingPlan": "'Utwórz swój pierwszy plan treningowy i osiągaj swoje cele"
+  "createFirstTrainingPlan": "'Utwórz swój pierwszy plan treningowy i osiągaj swoje cele",
+  "exercises": "ćwiczenia"
 }

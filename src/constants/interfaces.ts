@@ -7,6 +7,7 @@ export enum IconFontEnum {
     MaterialIcons = 'MaterialIcons',
     Octicons = 'Octicons',
     Entypo = 'Entypo',
+    MaterialCommunityIcons = 'MaterialCommunityIcons',
 }
 
 export interface ICustomIcon {

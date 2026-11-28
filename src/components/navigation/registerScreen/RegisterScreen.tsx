@@ -21,6 +21,7 @@ import RegisterFormValidator from './components/RegisterFormValidator';
 import LayoutScroll from '../../common/layoutScroll/LayoutScroll';
 import EnergyBlocks from './components/elements/EnergyBlock';
 import ClawMarksBg from '../../../assets/images/png/common/claw-marks-bg.png';
+import {Toast} from 'toastify-react-native';
 
 const RegisterScreen = () => {
     const {t} = useTranslation();
@@ -47,6 +48,10 @@ const RegisterScreen = () => {
     const onRegister = async () => {
         const isFormValid = validationItems.every(validator => validator.isValid === true);
         if (!isFormValid) {
+            Toast.show({
+                type: 'info',
+                text1: 'Błędne dane formularza',
+            });
             powerBtnRef.current.resetAnimation();
             return;
         }

@@ -57,8 +57,8 @@ const LottiePowerButton = forwardRef<ILottiePowerButtonRef, ILottiePowerButton>(
             />
             <Pressable onPress={onButtonPress} style={styles.btn}>
                 <Animated.View style={[styles.btnBorder, {backgroundColor: animatedBackgroundColor}]}>
-                    <LinearGradient colors={['#282828', '#202020']} style={styles.btnGradientOuter}>
-                        <LinearGradient colors={['#202020', '#282828']} style={styles.btnGradient}>
+                    <LinearGradient colors={['#2F2F2F', '#101010']} style={styles.btnGradientOuter}>
+                        <LinearGradient colors={['#101010', '#2F2F2F']} style={styles.btnGradient}>
                             {!isLoading ? (
                                 <Text style={styles.btnText}>ON</Text>
                             ) : (
