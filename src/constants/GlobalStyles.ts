@@ -1,4 +1,6 @@
-import {ViewStyle} from 'react-native';
+import {TextStyle, ViewStyle} from 'react-native';
+import {Colors} from './Colors';
+import {Fonts} from './Fonts';
 
 export const barShadow: ViewStyle = {
     boxShadow: [
@@ -25,4 +27,10 @@ export const simpleShadow: ViewStyle = {
             color: 'rgba(0, 0, 0, 0.6)',
         },
     ],
+};
+
+export const baseText: TextStyle = {
+    fontSize: 16,
+    color: Colors.white,
+    fontFamily: Fonts.regular,
 };

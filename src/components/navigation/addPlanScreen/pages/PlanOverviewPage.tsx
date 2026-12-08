@@ -60,9 +60,6 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
                 ListEmptyComponent={<Text style={{color: '#aaa'}}>{t('noExercisesAdded')}</Text>}
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={<View style={{height: 5}} />}
-                contentContainerStyle={{
-                    paddingHorizontal: 20,
-                }}
                 ListFooterComponent={
                     <PlanOverviewFooter onAddExercise={() => goToEditor(null)} onSavePlan={handleSavePlan} isPlanLoading={isPlanLoading} />
                 }

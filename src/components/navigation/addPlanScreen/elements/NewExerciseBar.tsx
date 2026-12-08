@@ -1,47 +1,49 @@
-import {StyleSheet, Text, TextStyle, TouchableOpacity, ViewStyle} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity} from 'react-native';
 import {Colors} from '../../../../constants/Colors';
-import {barShadow} from '../../../../constants/GlobalStyles';
 import {Fonts} from '../../../../constants/Fonts';
+import CustomIcon from '../../../common/customIcon/CustomIcon';
+import {IconFontEnum} from '../../../../constants/interfaces';
 
 interface ExerciseBar {
     exerciseName: string;
     onPress: () => void;
-    containerStyle?: ViewStyle;
-    textStyle?: TextStyle;
     index?: number;
 }
 
-const NewExerciseBar = ({index, exerciseName, onPress, containerStyle, textStyle}: ExerciseBar) => {
+const NewExerciseBar = ({index, exerciseName, onPress}: ExerciseBar) => {
     return (
-        <TouchableOpacity onPress={onPress} style={[style.main, containerStyle]}>
+        <TouchableOpacity onPress={onPress} style={style.main}>
             {index && <Text style={style.indexIndicator}>{index}</Text>}
-            <Text numberOfLines={2} style={[style.exerciseName, textStyle]}>
+            <Text numberOfLines={2} style={style.exerciseName}>
                 {exerciseName}
             </Text>
+            <CustomIcon name="trash-2" font={IconFontEnum.Feather} />
         </TouchableOpacity>
     );
 };
 
 const style = StyleSheet.create({
     main: {
-        borderRadius: 24,
-        backgroundColor: Colors.bgGrey,
-        paddingVertical: 30,
+        borderRadius: 10,
+        backgroundColor: '#1C1C1C',
+        paddingVertical: 20,
+        paddingHorizontal: 20,
         marginBottom: 30,
         overflow: 'hidden',
-        ...barShadow,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        borderColor: '#5D5D5D',
+        borderWidth: 1,
+        // ...barShadow,
     },
     indexIndicator: {
-        position: 'absolute',
-        right: -2,
-        top: -25,
-        fontSize: 70,
-        zIndex: 1,
         color: Colors.pink,
         fontFamily: Fonts.regular,
+        fontSize: 30,
     },
     exerciseName: {
-        fontSize: 22,
+        fontSize: 18,
         fontFamily: Fonts.regular,
         color: Colors.white,
         textAlign: 'center',

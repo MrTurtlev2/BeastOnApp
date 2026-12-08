@@ -1,22 +1,15 @@
-import NewExerciseBar from './NewExerciseBar';
-import {Fonts} from '../../../../constants/Fonts';
-import CircleBtn from '../../../common/CircleBtn/CircleBtn';
 import {View} from 'react-native';
+import CustomButton from '../../../common/cuctomBtn/CustomButton';
 
 const PlanOverviewFooter = ({onAddExercise, onSavePlan, isPlanLoading}) => {
     return (
         <View style={{alignItems: 'center', paddingBottom: 40}}>
-            <NewExerciseBar
-                exerciseName="+"
-                onPress={onAddExercise}
-                containerStyle={{paddingVertical: 0, width: '100%'}}
-                textStyle={{
-                    fontSize: 50,
-                    marginBottom: 10,
-                    fontFamily: Fonts.Marker,
-                }}
-            />
-            <CircleBtn onPress={onSavePlan} text={'OK'} isLoading={isPlanLoading} />
+            <CustomButton onPress={onAddExercise} text={'dodaj ćwiczenie'} type={'secondary'} />
+            <CustomButton onPress={onSavePlan} text={'ZAPISZ PLAN'} isLoading={isPlanLoading} />
+
+            <CustomButton onPress={onAddExercise} text={'dodaj ćwiczenie'} type={'secondary-add'} />
+            <CustomButton onPress={onAddExercise} text={'dodaj ćwiczenie'} type={'special-claw'} />
+            <CustomButton onPress={onAddExercise} text={'dodaj ćwiczenie'} type={'special-timer'} />
         </View>
     );
 };

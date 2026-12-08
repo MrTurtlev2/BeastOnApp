@@ -8,6 +8,9 @@ export enum IconFontEnum {
     Octicons = 'Octicons',
     Entypo = 'Entypo',
     MaterialCommunityIcons = 'MaterialCommunityIcons',
+    FontAwesome5 = 'FontAwesome5',
+    AntDesign = 'AntDesign',
+    SimpleLineIcons = 'SimpleLineIcons',
 }
 
 export interface ICustomIcon {
