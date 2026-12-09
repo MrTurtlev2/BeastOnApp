@@ -45,11 +45,10 @@ export default function LoginScreen() {
         if (isLoginLoading) return;
         setLoginLoading(true);
         handleLoginAsync(userLogin, userPassword).then(res => {
+            console.log(res);
             setLoginLoading(false);
-            if (!res) {
-                powerBtnRef.current?.resetAnimation();
-                return;
-            }
+            powerBtnRef.current?.resetAnimation();
+            if (!res) return;
             setUserData(res);
         });
     };

@@ -43,6 +43,7 @@ type PlanFormContextType = {
     onSavePlan: () => void;
     daysOfWeek: number[];
     setDaysOfWeek: Dispatch<SetStateAction<number[]>>;
+    removeExerciseByIndex: (exercise: IExercise) => void;
 };
 
 type Props = PropsWithChildren<{
@@ -117,6 +118,10 @@ export const PlanFormProvider = ({children, pagerRef, initialPlan, isUpdateMode}
                     : set,
             ),
         );
+    };
+
+    const removeExerciseByIndex = (exerciseInstance: IExercise) => {
+        setExercises(prev => prev.filter(item => item.name !== exerciseInstance.name));
     };
 
     const saveExercise = (): IExercise | null => {
@@ -207,6 +212,7 @@ export const PlanFormProvider = ({children, pagerRef, initialPlan, isUpdateMode}
             onSavePlan,
             daysOfWeek,
             setDaysOfWeek,
+            removeExerciseByIndex,
         }),
         [initialPlan?.uuid, initialPlan?.lastModified, planName, daysOfWeek, exercises, currentExercise, exerciseName, sets],
     );

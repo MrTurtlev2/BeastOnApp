@@ -16,9 +16,10 @@ export const handleLoginAsync = async (email: string, password: string) => {
             await SecureStore.setItemAsync('refreshToken', response?.data?.refreshToken);
             return response?.data;
         }
+        return false;
     } catch (err) {
-        console.log(err.response.data);
-        return null;
+        console.error(err.response?.data ?? err.message ?? err);
+        return false;
     }
 };
 export const handleRegisterAsync = async (email: string, password: string) => {

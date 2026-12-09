@@ -38,4 +38,25 @@ export const style = StyleSheet.create({
         justifyContent: 'space-between',
         paddingBottom: 30,
     },
+    exercisesHeaderBar: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginVertical: 14,
+    },
+    exercisesHeaderText: {
+        color: Colors.dirtyWhite,
+        fontSize: 25,
+        fontFamily: Fonts.bold,
+    },
+    editPill: {
+        borderRadius: 50,
+        backgroundColor: '#1C1C1C',
+        height: 52,
+        width: 52,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: '#292929',
+    },
 });

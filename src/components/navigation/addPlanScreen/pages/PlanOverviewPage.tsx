@@ -1,4 +1,4 @@
-import {FlatList, Text, View} from 'react-native';
+import {FlatList, Text, TouchableOpacity, View} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import CustomInput from '../../../common/customInput/CustomInput';
 import NewExerciseBar from '../elements/NewExerciseBar';
@@ -8,12 +8,17 @@ import {usePlanForm} from '../../../../context/PlanFormContext';
 import CustomWeekPicker from '../../homeScreen/elements/CustomWeekPicker/CustomWeekPicker';
 import {useWeekDays} from '../../../../hooks/useWeekDays';
 import {useAppSelector} from '../../../../store';
+import CustomIcon from '../../../common/customIcon/CustomIcon';
+import {IconFontEnum} from '../../../../constants/interfaces';
+import {style} from '../Style';
 
 const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
     const {trainingPlans, loading} = useAppSelector(state => state?.trainingPlans);
     const {t} = useTranslation();
-    const {planName, setPlanName, exercises, goToEditor, onSavePlan, daysOfWeek, setDaysOfWeek, initialPlanUuid} = usePlanForm();
+    const {planName, setPlanName, exercises, goToEditor, onSavePlan, daysOfWeek, setDaysOfWeek, initialPlanUuid, removeExerciseByIndex} =
+        usePlanForm();
     const [isPlanLoading, setPlanLoading] = useState(false);
+    const [isEditMode, setEditMode] = useState(false);
     const {weekDays} = useWeekDays();
 
     const occupiedDays = trainingPlans.filter(plan => plan.uuid !== initialPlanUuid).flatMap(plan => plan.daysOfWeek);
@@ -35,6 +40,7 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
         setPlanLoading(true);
         onSavePlan();
     };
+
     return (
         <View
             style={{
@@ -50,12 +56,27 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
                 }}
             />
             <CustomWeekPicker weekDays={weekDays} selectedDays={daysOfWeek} onSelectDay={handleSelectDay} occupiedDays={occupiedDays} />
-
+            <View style={style.exercisesHeaderBar}>
+                <Text style={style.exercisesHeaderText}>{'Ćwiczenia'}</Text>
+                <TouchableOpacity style={style.editPill} onPress={() => setEditMode(p => !p)}>
+                    {isEditMode ? (
+                        <CustomIcon name={'checkmark'} font={IconFontEnum.Ionicons} size={34} />
+                    ) : (
+                        <CustomIcon name={'pencil-outline'} font={IconFontEnum.MaterialCommunityIcons} size={34} />
+                    )}
+                </TouchableOpacity>
+            </View>
             <FlatList
                 data={exercises}
                 keyExtractor={(_, index) => index.toString()}
                 renderItem={({item, index}) => (
-                    <NewExerciseBar index={index + 1} exerciseName={item.name} onPress={() => goToEditor(item)} />
+                    <NewExerciseBar
+                        index={index + 1}
+                        exerciseName={item.name}
+                        onPress={() => goToEditor(item)}
+                        isEditMode={isEditMode}
+                        onDelete={() => removeExerciseByIndex(item)}
+                    />
                 )}
                 ListEmptyComponent={<Text style={{color: '#aaa'}}>{t('noExercisesAdded')}</Text>}
                 showsVerticalScrollIndicator={false}

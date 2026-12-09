@@ -6,7 +6,7 @@ const reactotron = Reactotron.configure({
 })
     .useReactNative({
         asyncStorage: false,
-        networking: false,
+        networking: true,
     }) // add all built-in react native plugins
     .use(reactotronRedux())
     .connect(); // let's connect!
