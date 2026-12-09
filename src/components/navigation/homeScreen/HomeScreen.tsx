@@ -22,7 +22,7 @@ import {style} from './Style';
 import {isToday} from 'date-fns';
 
 export default function HomeScreen() {
-    const navigation = useAppNavigation<'HomeScreen'>();
+    const navigation = useAppNavigation<'HomeMain'>();
     const user = useAppSelector(state => state?.user?.userData);
     const trainingPlans = useAppSelector(state => state?.trainingPlans.trainingPlans);
     const dispatch = useAppDispatch();

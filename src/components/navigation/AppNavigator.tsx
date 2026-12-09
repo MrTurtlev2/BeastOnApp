@@ -10,7 +10,6 @@ import CustomDrawer from './CustomDrawer';
 import RegisterScreen from './registerScreen/RegisterScreen';
 import MotivationScreen from './motivationScreen/MotivationScreen';
 import LoginScreen from './loginScreen/LoginScreen';
-import ErrorScreen from './errorScreen/ErrorScreen';
 import {
     navigateToBreakFromNotification,
     navigateToExerciseFromNotification,
@@ -21,21 +20,23 @@ import {Colors} from '../../constants/Colors';
 import AddPlanScreen from './addPlanScreen/AddPlanScreen';
 import ExerciseScreen from './exerciseScreen/ExerciseScreen';
 import BreakScreen from './breakScreen/BreakScreen';
+import AccountScreen from './AccountScreen';
+import {AuthStackParamList, HomeStackParamList, MainDrawerParamList, RootStackParamList} from '../../constants/NavigationInterface';
 
-const Drawer = createDrawerNavigator();
-const Stack = createStackNavigator();
-const RootStack = createStackNavigator();
+const Drawer = createDrawerNavigator<MainDrawerParamList>();
+const AuthStack = createStackNavigator<AuthStackParamList>();
+const RootStack = createStackNavigator<RootStackParamList>();
 
 const AuthNavigator = () => {
     return (
-        <Stack.Navigator screenOptions={{headerShown: false}}>
-            <Stack.Screen name="Login" component={LoginScreen} />
-            <Stack.Screen name="Register" component={RegisterScreen} />
-        </Stack.Navigator>
+        <AuthStack.Navigator screenOptions={{headerShown: false}}>
+            <AuthStack.Screen name="Login" component={LoginScreen} />
+            <AuthStack.Screen name="Register" component={RegisterScreen} />
+        </AuthStack.Navigator>
     );
 };
 
-const HomeStack = createStackNavigator();
+const HomeStack = createStackNavigator<HomeStackParamList>();
 
 const defaultTheme: Theme = {
     dark: true,
@@ -69,6 +70,7 @@ const MainNavigator = () => {
                 headerShown: false,
                 drawerType: 'front',
                 drawerPosition: 'right',
+                detachInactiveScreens: true,
                 overlayColor: '#313131C2',
                 drawerStyle: {
                     flex: 1,
@@ -77,8 +79,9 @@ const MainNavigator = () => {
                     backgroundColor: 'transparent',
                 },
             }}>
-            <Drawer.Screen name="MotivationScreen" component={MotivationScreen} />
             <Drawer.Screen name="Home" component={HomeStackNavigator} />
+            <Drawer.Screen name="Settings" component={AccountScreen} />
+            <Drawer.Screen name="Account" component={AccountScreen} />
         </Drawer.Navigator>
     );
 };
@@ -87,9 +90,18 @@ const RootAppNavigator = () => {
     const isUserLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn);
 
     return (
-        <RootStack.Navigator screenOptions={{headerShown: false}}>
-            <RootStack.Screen name="AppRoot">{() => (isUserLoggedIn ? <MainNavigator /> : <AuthNavigator />)}</RootStack.Screen>
-            <RootStack.Screen name="ErrorScreen" component={ErrorScreen} />
+        <RootStack.Navigator
+            initialRouteName={isUserLoggedIn ? 'Motivation' : 'Auth'}
+            screenOptions={{headerShown: false}}
+            key={isUserLoggedIn ? 'authenticated' : 'unauthenticated'}>
+            {isUserLoggedIn ? (
+                <>
+                    <RootStack.Screen name="Motivation" component={MotivationScreen} />
+                    <RootStack.Screen name="AppRoot" component={MainNavigator} />
+                </>
+            ) : (
+                <RootStack.Screen name="Auth" component={AuthNavigator} />
+            )}
         </RootStack.Navigator>
     );
 };

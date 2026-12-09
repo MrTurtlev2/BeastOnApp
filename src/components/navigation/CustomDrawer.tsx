@@ -6,11 +6,13 @@ import {Colors} from '../../constants/Colors';
 import * as SecureStore from 'expo-secure-store';
 import {useAppDispatch} from '../../store';
 import {useTranslation} from 'react-i18next';
+import {DrawerContentComponentProps} from '@react-navigation/drawer';
 
-export default function CustomDrawer(props: any) {
+export default function CustomDrawer(props: DrawerContentComponentProps) {
     const {navigation} = props;
     const appDispatch = useAppDispatch();
     const {t} = useTranslation();
+
     const logout = async () => {
         await SecureStore.deleteItemAsync('userToken');
         await SecureStore.deleteItemAsync('refreshToken');
@@ -24,9 +26,17 @@ export default function CustomDrawer(props: any) {
                 <BurgerSvg />
             </TouchableOpacity>
             <View style={styles.container}>
-                <Text style={styles.itemText}>{t('settings')}</Text>
+                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+                    <Text style={styles.itemText}>{t('Home')}</Text>
+                </TouchableOpacity>
                 <View style={styles.separator} />
-                <Text style={styles.itemText}>{t('myAccount')}</Text>
+                <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
+                    <Text style={styles.itemText}>{t('settings')}</Text>
+                </TouchableOpacity>
+                <View style={styles.separator} />
+                <TouchableOpacity onPress={() => navigation.navigate('Account')}>
+                    <Text style={styles.itemText}>{t('myAccount')}</Text>
+                </TouchableOpacity>
                 <View style={styles.separator} />
                 <TouchableOpacity onPress={logout}>
                     <Text style={styles.itemText}>{t('logOut')}</Text>

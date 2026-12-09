@@ -1,12 +1,17 @@
 import {IExercise, ITrainingPlan} from './interfaces';
+import {NavigatorScreenParams} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
+import {DrawerNavigationProp} from '@react-navigation/drawer';
 import {RouteProp} from '@react-navigation/core';
 import {useNavigation as useNativeNavigation} from '@react-navigation/native';
 
-export type INavigationProps = {
+export type AuthStackParamList = {
     Login: undefined;
     Register: undefined;
-    HomeScreen: undefined;
+};
+
+export type HomeStackParamList = {
+    HomeMain: undefined;
     AddPlanScreen: {
         selectedDay: number;
         existingPlan?: ITrainingPlan;
@@ -23,10 +28,21 @@ export type INavigationProps = {
         isLastSet: boolean;
         endsAt?: number;
     };
-    MotivationScreen: undefined;
-    ErrorScreen: undefined;
-    CustomModalScreen: undefined;
 };
+
+export type MainDrawerParamList = {
+    Home: NavigatorScreenParams<HomeStackParamList> | undefined;
+    Settings: undefined;
+    Account: undefined;
+};
+
+export type RootStackParamList = {
+    AppRoot: NavigatorScreenParams<MainDrawerParamList> | undefined;
+    Motivation: undefined;
+    Auth: NavigatorScreenParams<AuthStackParamList> | undefined;
+};
+
+export type INavigationProps = AuthStackParamList & HomeStackParamList & MainDrawerParamList & RootStackParamList;
 
 export type IScreenProps<T extends keyof INavigationProps> = {
     navigation: StackNavigationProp<INavigationProps, T>;
@@ -34,4 +50,8 @@ export type IScreenProps<T extends keyof INavigationProps> = {
 };
 export const useAppNavigation = <T extends keyof INavigationProps>() => {
     return useNativeNavigation<StackNavigationProp<INavigationProps, T>>();
+};
+
+export const useDrawerNavigation = <T extends keyof MainDrawerParamList = keyof MainDrawerParamList>() => {
+    return useNativeNavigation<DrawerNavigationProp<MainDrawerParamList, T>>();
 };

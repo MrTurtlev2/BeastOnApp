@@ -5,10 +5,16 @@ import LottiePowerButton from '../../common/lottiePowerButton/LottiePowerButton'
 import {styles} from './Style';
 import ClawTitle from '../../common/clawTitle/ClawTitle';
 import {useAppNavigation} from '../../../constants/NavigationInterface';
+import {useSelector} from 'react-redux';
+import {RootState} from '../../../store';
 
 const MotivationScreen = () => {
     const {t} = useTranslation();
-    const navigation = useAppNavigation();
+    const navigation = useAppNavigation<'AppRoot'>();
+
+    const continueFromWelcome = () => {
+        navigation.replace('AppRoot');
+    };
 
     return (
         <Layout hasBurger={false} bgImageType={'top-center'} customStyle={{paddingHorizontal: 20}}>
@@ -16,7 +22,7 @@ const MotivationScreen = () => {
                 <ClawTitle text={'BeastMode'} type={'heading'} style={{height: 200}} />
             </View>
             <View style={styles.bottom}>
-                <LottiePowerButton onPress={() => navigation.navigate('Home')} />
+                <LottiePowerButton onPress={continueFromWelcome} />
                 <Text style={styles.motivationText}>{t('motivationText')}</Text>
             </View>
         </Layout>

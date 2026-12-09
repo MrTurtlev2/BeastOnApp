@@ -49,13 +49,10 @@ export function processPendingNotificationNavigation() {
                                 {
                                     name: 'Home',
                                     state: {
-                                        index: 1,
+                                        index: 2,
                                         routes: [
                                             {name: 'HomeMain'},
-                                            {
-                                                name: 'ExerciseScreen',
-                                                params: {exercise, completedSets: Number(breakData.setIndex ?? 0)},
-                                            },
+                                            {name: 'ExerciseScreen', params: {exercise, completedSets: Number(breakData.setIndex ?? 0)}},
                                             {
                                                 name: 'BreakScreen',
                                                 params: {

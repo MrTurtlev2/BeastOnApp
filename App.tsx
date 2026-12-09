@@ -1,4 +1,5 @@
 import 'react-native-get-random-values';
+import './src/language/i18n';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {Provider} from 'react-redux';
 import * as SplashScreen from 'expo-splash-screen';
