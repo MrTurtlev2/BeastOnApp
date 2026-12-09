@@ -113,10 +113,6 @@ api.interceptors.response.use(
                 });
             }
 
-            if (navigationRef.isReady() && status === 500) {
-                // @ts-ignore
-                navigationRef.navigate('ErrorScreen', data);
-            }
         }
 
         return Promise.reject(error);

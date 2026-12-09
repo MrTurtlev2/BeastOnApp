@@ -22,10 +22,16 @@ export default function CustomDrawer(props: DrawerContentComponentProps) {
     return (
         <View style={{flex: 1}}>
             <DrawShapeSvg />
+
             <TouchableOpacity onPress={() => navigation.closeDrawer()} style={styles.burgerBtn}>
                 <BurgerSvg />
             </TouchableOpacity>
             <View style={styles.container}>
+                {__DEV__ && (
+                    <TouchableOpacity onPress={() => navigation.navigate('ComponentLibrary')}>
+                        <Text style={styles.itemText}>{'DEV Biblioteka'}</Text>
+                    </TouchableOpacity>
+                )}
                 <TouchableOpacity onPress={() => navigation.navigate('Home')}>
                     <Text style={styles.itemText}>{t('Home')}</Text>
                 </TouchableOpacity>
