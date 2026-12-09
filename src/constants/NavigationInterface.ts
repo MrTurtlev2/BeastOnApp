@@ -1,9 +1,8 @@
 import {IExercise, ITrainingPlan} from './interfaces';
-import {NavigatorScreenParams} from '@react-navigation/native';
+import {NavigatorScreenParams, useNavigation as useNativeNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {DrawerNavigationProp} from '@react-navigation/drawer';
 import {RouteProp} from '@react-navigation/core';
-import {useNavigation as useNativeNavigation} from '@react-navigation/native';
 
 export type AuthStackParamList = {
     Login: undefined;
@@ -34,6 +33,7 @@ export type MainDrawerParamList = {
     Home: NavigatorScreenParams<HomeStackParamList> | undefined;
     Settings: undefined;
     Account: undefined;
+    ComponentLibrary: {};
 };
 
 export type RootStackParamList = {

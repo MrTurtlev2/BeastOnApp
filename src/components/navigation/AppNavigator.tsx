@@ -22,6 +22,8 @@ import ExerciseScreen from './exerciseScreen/ExerciseScreen';
 import BreakScreen from './breakScreen/BreakScreen';
 import AccountScreen from './AccountScreen';
 import {AuthStackParamList, HomeStackParamList, MainDrawerParamList, RootStackParamList} from '../../constants/NavigationInterface';
+import ComponentsLibraryScreen from './ComponentsLibraryScreen';
+import {Fonts} from '../../constants/Fonts';
 
 const Drawer = createDrawerNavigator<MainDrawerParamList>();
 const AuthStack = createStackNavigator<AuthStackParamList>();
@@ -29,7 +31,7 @@ const RootStack = createStackNavigator<RootStackParamList>();
 
 const AuthNavigator = () => {
     return (
-        <AuthStack.Navigator screenOptions={{headerShown: false}}>
+        <AuthStack.Navigator screenOptions={{headerShown: false}} id="AuthStack">
             <AuthStack.Screen name="Login" component={LoginScreen} />
             <AuthStack.Screen name="Register" component={RegisterScreen} />
         </AuthStack.Navigator>
@@ -40,7 +42,24 @@ const HomeStack = createStackNavigator<HomeStackParamList>();
 
 const defaultTheme: Theme = {
     dark: true,
-    fonts: {},
+    fonts: {
+        regular: {
+            fontFamily: Fonts.regular,
+            fontWeight: 'normal',
+        },
+        medium: {
+            fontFamily: Fonts.regular,
+            fontWeight: 'normal',
+        },
+        bold: {
+            fontFamily: Fonts.bold,
+            fontWeight: 'normal',
+        },
+        heavy: {
+            fontFamily: Fonts.bold,
+            fontWeight: 'normal',
+        },
+    },
     colors: {
         background: Colors.bgGrey,
         primary: '',
@@ -53,7 +72,7 @@ const defaultTheme: Theme = {
 
 const HomeStackNavigator = () => {
     return (
-        <HomeStack.Navigator screenOptions={{headerShown: false}}>
+        <HomeStack.Navigator screenOptions={{headerShown: false}} id={'HomeStackNavigator'}>
             <HomeStack.Screen name="HomeMain" component={HomeScreen} options={{headerShown: false}} />
             <HomeStack.Screen name="AddPlanScreen" component={AddPlanScreen} />
             <HomeStack.Screen name="ExerciseScreen" component={ExerciseScreen} options={{detachPreviousScreen: false}} />
@@ -65,12 +84,12 @@ const HomeStackNavigator = () => {
 const MainNavigator = () => {
     return (
         <Drawer.Navigator
+            id={'AppRoot'}
             drawerContent={props => <CustomDrawer {...props} />}
             screenOptions={{
                 headerShown: false,
                 drawerType: 'front',
                 drawerPosition: 'right',
-                detachInactiveScreens: true,
                 overlayColor: '#313131C2',
                 drawerStyle: {
                     flex: 1,
@@ -82,6 +101,7 @@ const MainNavigator = () => {
             <Drawer.Screen name="Home" component={HomeStackNavigator} />
             <Drawer.Screen name="Settings" component={AccountScreen} />
             <Drawer.Screen name="Account" component={AccountScreen} />
+            {__DEV__ && <Drawer.Screen name="ComponentLibrary" component={ComponentsLibraryScreen} />}
         </Drawer.Navigator>
     );
 };
@@ -91,6 +111,7 @@ const RootAppNavigator = () => {
 
     return (
         <RootStack.Navigator
+            id="RootStack"
             initialRouteName={isUserLoggedIn ? 'Motivation' : 'Auth'}
             screenOptions={{headerShown: false}}
             key={isUserLoggedIn ? 'authenticated' : 'unauthenticated'}>
@@ -110,18 +131,22 @@ export default function AppNavigator() {
     useEffect(() => {
         const unsubscribe = notifee.onForegroundEvent(({type, detail}) => {
             if (type === EventType.PRESS && detail.notification?.data?.destination === 'ExerciseScreen') {
+                // @ts-ignore
                 navigateToExerciseFromNotification(detail.notification.data);
             }
             if (type === EventType.PRESS && detail.notification?.data?.destination === 'BreakScreen') {
+                // @ts-ignore
                 navigateToBreakFromNotification(detail.notification.data);
             }
         });
 
         notifee.getInitialNotification().then(initialNotification => {
             if (initialNotification?.notification.data?.destination === 'ExerciseScreen') {
+                // @ts-ignore
                 navigateToExerciseFromNotification(initialNotification.notification.data);
             }
             if (initialNotification?.notification.data?.destination === 'BreakScreen') {
+                // @ts-ignore
                 navigateToBreakFromNotification(initialNotification.notification.data);
             }
         });
