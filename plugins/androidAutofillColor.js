@@ -1,4 +1,4 @@
-const {withDangerousMod, withAndroidStyles} = require('@expo/config-plugins');
+const {withDangerousMod, withAndroidStyles} = require('expo/config-plugins');
 const fs = require('fs');
 const path = require('path');
 
