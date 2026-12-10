@@ -35,6 +35,6 @@ export default CustomBackdrop;
 
 const styles = StyleSheet.create({
     backdrop: {
-        backgroundColor: '#000',
+        backgroundColor: '#1A1A1A',
     },
 });
