@@ -27,13 +27,11 @@ export const styles = StyleSheet.create({
             height: 3,
         },
         ...simpleShadow,
+        overflow: 'hidden',
     },
     selectedDay: {
         borderWidth: 4,
         borderColor: `${Colors.lightRed}`,
-    },
-    occupiedDay: {
-        backgroundColor: 'blue',
     },
     dateText: {
         fontSize: 18,

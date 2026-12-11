@@ -2,6 +2,7 @@ import {memo} from 'react';
 import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
 
 import {styles} from './Style';
+import StripedOverlay from '../../../../../assets/images/svg/common/StripedOverlay';
 
 const CustomWeekPicker = ({weekDays, selectedDays, onSelectDay, occupiedDays}) => {
     return (
@@ -16,9 +17,10 @@ const CustomWeekPicker = ({weekDays, selectedDays, onSelectDay, occupiedDays}) =
                     const isOccupied = occupiedDays ? occupiedDays.includes(item.dayOfWeek) : false;
                     return (
                         <TouchableOpacity key={item.date.toISOString()} onPress={() => onSelectDay(item.dayOfWeek)} style={styles.button}>
-                            <View style={[styles.dayContainer, isOccupied && styles.occupiedDay, isSelected && styles.selectedDay]}>
+                            <View style={[styles.dayContainer, isSelected && styles.selectedDay]}>
                                 <Text style={styles.dateText}>{item.dateString}</Text>
                                 <Text style={styles.dayText}>{item.day}</Text>
+                                {isOccupied && <StripedOverlay />}
                             </View>
                         </TouchableOpacity>
                     );
