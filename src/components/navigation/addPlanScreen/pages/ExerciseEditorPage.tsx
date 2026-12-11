@@ -48,7 +48,6 @@ const ExerciseEditorPage = () => {
             entering={SlideInRight.duration(200)}
             exiting={SlideOutRight.duration(200)}
             layout={LinearTransition.duration(200)}
-            // layout={LinearTransition.springify()}
             style={style.renderSetMain}>
             <View style={[style.inputPillWrapper, {marginRight: 20}]}>
                 <Text style={style.inputPillText}>Ciężar (kg)</Text>
@@ -83,15 +82,6 @@ const ExerciseEditorPage = () => {
         </Animated.View>
     );
 
-    const ListHeaderComponent = () => (
-        <CustomInput
-            value={exerciseName}
-            onChangeText={setExerciseName}
-            placeholder={t('exerciseName')}
-            containerStyle={style.headerInput}
-        />
-    );
-
     return (
         <View style={{flex: 1}}>
             <Animated.FlatList
@@ -102,7 +92,14 @@ const ExerciseEditorPage = () => {
                 itemLayoutAnimation={LinearTransition.duration(300)}
                 contentContainerStyle={style.flatListContainer}
                 showsVerticalScrollIndicator={false}
-                ListHeaderComponent={ListHeaderComponent}
+                ListHeaderComponent={
+                    <CustomInput
+                        value={exerciseName}
+                        onChangeText={setExerciseName}
+                        placeholder={t('exerciseName')}
+                        containerStyle={style.headerInput}
+                    />
+                }
                 ListFooterComponent={ListFooterComponent}
                 renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
             />

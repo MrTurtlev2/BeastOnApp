@@ -1,11 +1,13 @@
 import React from 'react';
-import {Text, View} from 'react-native';
+import {View} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {style} from './Style';
-import {IHomeEmptyListComponent} from '../../../../../constants/interfaces';
+import {IconFontEnum, IHomeEmptyListComponent} from '../../../../../constants/interfaces';
 import ListSvg from '../../../../../assets/images/svg/buttons/ListSvg';
 import ActionCard from './elements/ActionCard';
 import EmptyPlansNotice from './elements/EmptyPlansNotice';
+import CustomIcon from '../../../../common/customIcon/CustomIcon';
+import {Colors} from '../../../../../constants/Colors';
 
 const HomeEmptyListComponent = ({onCreatePlan, onAssignPlan, hasNoPlansAtAll}: IHomeEmptyListComponent) => {
     const {t} = useTranslation();
@@ -17,7 +19,7 @@ const HomeEmptyListComponent = ({onCreatePlan, onAssignPlan, hasNoPlansAtAll}: I
                     title={t('createNewPlan')}
                     subtitle={t('startTrainingAdventure')}
                     onPress={onCreatePlan}
-                    renderIcon={() => <Text style={style.plusIcon}>+</Text>}
+                    renderIcon={() => <CustomIcon name={'plus'} font={IconFontEnum.Entypo} color={Colors.white} size={40} />}
                 />
                 {hasNoPlansAtAll ? (
                     <EmptyPlansNotice />

@@ -3,7 +3,7 @@ import {useTranslation} from 'react-i18next';
 import CustomInput from '../../../common/customInput/CustomInput';
 import NewExerciseBar from '../elements/NewExerciseBar';
 import PlanOverviewFooter from '../elements/PlanOverviewFooter';
-import {useState} from 'react';
+import React, {useState} from 'react';
 import {usePlanForm} from '../../../../context/PlanFormContext';
 import CustomWeekPicker from '../../homeScreen/elements/CustomWeekPicker/CustomWeekPicker';
 import {useWeekDays} from '../../../../hooks/useWeekDays';
@@ -11,6 +11,8 @@ import {useAppSelector} from '../../../../store';
 import CustomIcon from '../../../common/customIcon/CustomIcon';
 import {IconFontEnum} from '../../../../constants/interfaces';
 import {style} from '../Style';
+import ActionCard from '../../homeScreen/elements/HomeEmptyListComponent/elements/ActionCard';
+import {Colors} from '../../../../constants/Colors';
 
 const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
     const {trainingPlans, loading} = useAppSelector(state => state?.trainingPlans);
@@ -41,6 +43,15 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
         onSavePlan();
     };
 
+    const EmptyComponent = () => (
+        <ActionCard
+            title={'Dodaj ćwiczenie'}
+            subtitle={'Wystartuj i kliknij żeby dodać swoje pierwsze ćwiczenie'}
+            onPress={() => goToEditor(null)}
+            renderIcon={() => <CustomIcon name={'plus'} font={IconFontEnum.Entypo} color={Colors.white} size={40} />}
+        />
+    );
+
     return (
         <View
             style={{
@@ -58,13 +69,15 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
             <CustomWeekPicker weekDays={weekDays} selectedDays={daysOfWeek} onSelectDay={handleSelectDay} occupiedDays={occupiedDays} />
             <View style={style.exercisesHeaderBar}>
                 <Text style={style.exercisesHeaderText}>{'Ćwiczenia'}</Text>
-                <TouchableOpacity style={style.editPill} onPress={() => setEditMode(p => !p)}>
-                    {isEditMode ? (
-                        <CustomIcon name={'checkmark'} font={IconFontEnum.Ionicons} size={34} />
-                    ) : (
-                        <CustomIcon name={'pencil-outline'} font={IconFontEnum.MaterialCommunityIcons} size={34} />
-                    )}
-                </TouchableOpacity>
+                {exercises.length > 0 && (
+                    <TouchableOpacity style={style.editPill} onPress={() => setEditMode(p => !p)}>
+                        {isEditMode ? (
+                            <CustomIcon name={'checkmark'} font={IconFontEnum.Ionicons} size={34} />
+                        ) : (
+                            <CustomIcon name={'pencil-outline'} font={IconFontEnum.MaterialCommunityIcons} size={34} />
+                        )}
+                    </TouchableOpacity>
+                )}
             </View>
             <FlatList
                 data={exercises}
@@ -78,11 +91,17 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
                         onDelete={() => removeExerciseByIndex(item)}
                     />
                 )}
-                ListEmptyComponent={<Text style={{color: '#aaa'}}>{t('noExercisesAdded')}</Text>}
+                ListEmptyComponent={EmptyComponent}
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={<View style={{height: 5}} />}
                 ListFooterComponent={
-                    <PlanOverviewFooter onAddExercise={() => goToEditor(null)} onSavePlan={handleSavePlan} isPlanLoading={isPlanLoading} />
+                    exercises?.length > 0 && (
+                        <PlanOverviewFooter
+                            onAddExercise={() => goToEditor(null)}
+                            onSavePlan={handleSavePlan}
+                            isPlanLoading={isPlanLoading}
+                        />
+                    )
                 }
             />
         </View>
