@@ -37,7 +37,7 @@ const AddPlanScreenContent = ({pagerRef}) => {
     };
 
     return (
-        <Layout hasBackArrow bgImageType="right-center" customStyle={{flex: 1, paddingTop: 80}} onGoBack={onGoBack}>
+        <Layout hasBackArrow bgImageType="left-top" customStyle={{flex: 1, paddingTop: 80}} onGoBack={onGoBack}>
             {/*@ts-ignore*/}
             <PagerView
                 ref={pagerRef}

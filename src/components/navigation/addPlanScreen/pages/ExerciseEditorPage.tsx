@@ -1,14 +1,16 @@
 import {useRef} from 'react';
-import {FlatList, Text, TouchableOpacity, View} from 'react-native';
+import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import CustomInput from '../../../common/customInput/CustomInput';
-import {style} from '../Style';
 import CircleBtn from '../../../common/CircleBtn/CircleBtn';
 import {Colors} from '../../../../constants/Colors';
 import {Toast} from 'toastify-react-native';
-import Octicons from '@expo/vector-icons/Octicons';
 import Animated, {LinearTransition, SlideInRight, SlideOutRight} from 'react-native-reanimated';
 import {ExerciseSetUI, usePlanForm} from '../../../../context/PlanFormContext';
+import CustomButton from '../../../common/cuctomBtn/CustomButton';
+import CustomIcon from '../../../common/customIcon/CustomIcon';
+import {IconFontEnum} from '../../../../constants/interfaces';
+import {Fonts} from '../../../../constants/Fonts';
 
 const ExerciseEditorPage = () => {
     const {t} = useTranslation();
@@ -19,7 +21,7 @@ const ExerciseEditorPage = () => {
         addSet();
         setTimeout(() => {
             flatListRef.current?.scrollToIndex({
-                index: sets.length,
+                index: sets.length - 1,
                 animated: true,
             });
         }, 100);
@@ -28,7 +30,6 @@ const ExerciseEditorPage = () => {
     const handleSave = () => {
         const isExerciseNameValid = exerciseName.trim() !== '';
         const isSetsValid = sets.every(set => set.weight !== '' && set.repetitions !== '');
-
         if (!isSetsValid || !isExerciseNameValid) {
             Toast.show({
                 type: 'error',
@@ -46,45 +47,48 @@ const ExerciseEditorPage = () => {
             exiting={SlideOutRight.duration(200)}
             layout={LinearTransition.springify()}
             style={style.renderSetMain}>
-            <CustomInput
-                value={item.weight}
-                onChangeText={text => updateSet(item.uiId, 'weight', text)}
-                placeholder={t('weight')}
-                containerStyle={{
-                    flex: 1,
-                }}
-                keyboardType="numeric"
-                size="small"
-            />
+            <View style={[style.inputPillWrapper, {marginRight: 20}]}>
+                <Text style={style.inputPillText}>Ciężar (kg)</Text>
+                <CustomInput
+                    value={item.weight}
+                    onChangeText={text => updateSet(item.uiId, 'weight', text)}
+                    placeholder={'0'}
+                    keyboardType="numeric"
+                    size="small"
+                />
+            </View>
 
-            <Text style={style.seriesSeparator}>X</Text>
-
-            <CustomInput
-                value={item.repetitions}
-                onChangeText={text => updateSet(item.uiId, 'repetitions', text)}
-                placeholder={t('repetitions')}
-                containerStyle={{
-                    flex: 1,
-                }}
-                keyboardType="numeric"
-                size="small"
-            />
-
+            <View style={style.inputPillWrapper}>
+                <Text style={style.inputPillText}>Powtórzenia</Text>
+                <CustomInput
+                    value={item.repetitions}
+                    onChangeText={text => updateSet(item.uiId, 'repetitions', text)}
+                    placeholder={'0'}
+                    keyboardType="numeric"
+                    size="small"
+                />
+            </View>
             <TouchableOpacity style={style.editorDeleteBtn} onPress={() => removeSet(item.uiId)}>
-                <Octicons name="trash" size={30} color={Colors.lightRed} />
+                <CustomIcon name="trash-2" size={30} font={IconFontEnum.Feather} />
             </TouchableOpacity>
         </Animated.View>
     );
 
     const ListFooterComponent = () => (
-        <Animated.View
-            layout={LinearTransition.springify().damping(15).stiffness(100)}
-            style={{
-                alignItems: 'center',
-            }}>
-            <CircleBtn onPress={handleAddSet} text="+" />
+        <Animated.View layout={LinearTransition.springify().damping(100).stiffness(200)}>
+            <CustomButton onPress={handleAddSet} text={'Dodaj serię'} type={'secondary-add'} />
         </Animated.View>
     );
+
+    const ListHeaderComponent = () => (
+        <CustomInput
+            value={exerciseName}
+            onChangeText={setExerciseName}
+            placeholder={t('exerciseName')}
+            containerStyle={style.headerInput}
+        />
+    );
+
     return (
         <View style={{flex: 1}}>
             <FlatList
@@ -92,27 +96,13 @@ const ExerciseEditorPage = () => {
                 data={sets}
                 keyExtractor={item => item?.uiId}
                 renderItem={renderSet}
-                contentContainerStyle={{
-                    paddingHorizontal: 20,
-                    paddingBottom: 20,
-                }}
+                contentContainerStyle={style.flatListContainer}
                 showsVerticalScrollIndicator={false}
-                ListHeaderComponent={
-                    <CustomInput
-                        value={exerciseName}
-                        onChangeText={setExerciseName}
-                        placeholder={t('exerciseName')}
-                        containerStyle={{
-                            marginBottom: 30,
-                        }}
-                    />
-                }
+                ListHeaderComponent={ListHeaderComponent}
                 ListFooterComponent={ListFooterComponent}
             />
-
             <View style={style.editorButtons}>
-                <CircleBtn onPress={cancelExercise} text="X" textColor={Colors.pink} bgColor={Colors.lightGrey} />
-
+                <CircleBtn onPress={cancelExercise} text="X" textColor={Colors.pink} bgColor={'#252626'} />
                 <CircleBtn onPress={handleSave} text="OK" />
             </View>
         </View>
@@ -120,3 +110,45 @@ const ExerciseEditorPage = () => {
 };
 
 export default ExerciseEditorPage;
+
+const style = StyleSheet.create({
+    headerInput: {
+        marginBottom: 30,
+    },
+    renderSetMain: {
+        flexDirection: 'row',
+        marginBottom: 20,
+        alignItems: 'center',
+        marginRight: 15,
+        borderColor: '#5D5D5D25',
+        borderWidth: 2,
+        backgroundColor: Colors.bgGrey,
+        borderRadius: 10,
+        paddingLeft: 20,
+        paddingRight: 10,
+        paddingVertical: 10,
+    },
+    inputPillWrapper: {
+        flex: 1,
+        alignItems: 'center',
+    },
+    inputPillText: {
+        fontSize: 15,
+        color: Colors.dirtyWhite,
+        fontFamily: Fonts.light,
+    },
+    editorButtons: {
+        paddingHorizontal: 40,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingBottom: 30,
+    },
+    flatListContainer: {
+        paddingHorizontal: 20,
+        paddingBottom: 20,
+    },
+    editorDeleteBtn: {
+        width: 60,
+        alignItems: 'flex-end',
+    },
+});
