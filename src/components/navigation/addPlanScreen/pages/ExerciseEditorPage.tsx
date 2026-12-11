@@ -11,6 +11,7 @@ import CustomButton from '../../../common/cuctomBtn/CustomButton';
 import CustomIcon from '../../../common/customIcon/CustomIcon';
 import {IconFontEnum} from '../../../../constants/interfaces';
 import {Fonts} from '../../../../constants/Fonts';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
 
 const ExerciseEditorPage = () => {
     const {t} = useTranslation();
@@ -100,6 +101,7 @@ const ExerciseEditorPage = () => {
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={ListHeaderComponent}
                 ListFooterComponent={ListFooterComponent}
+                renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
             />
             <View style={style.editorButtons}>
                 <CircleBtn onPress={cancelExercise} text="X" textColor={Colors.pink} bgColor={'#252626'} />
