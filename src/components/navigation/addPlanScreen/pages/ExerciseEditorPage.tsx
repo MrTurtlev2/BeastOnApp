@@ -20,6 +20,7 @@ const ExerciseEditorPage = () => {
 
     const handleAddSet = () => {
         addSet();
+        if (sets.length <= 1) return;
         setTimeout(() => {
             flatListRef.current?.scrollToIndex({
                 index: sets.length - 1,
@@ -46,7 +47,8 @@ const ExerciseEditorPage = () => {
         <Animated.View
             entering={SlideInRight.duration(200)}
             exiting={SlideOutRight.duration(200)}
-            layout={LinearTransition.springify()}
+            layout={LinearTransition.duration(200)}
+            // layout={LinearTransition.springify()}
             style={style.renderSetMain}>
             <View style={[style.inputPillWrapper, {marginRight: 20}]}>
                 <Text style={style.inputPillText}>Ciężar (kg)</Text>
@@ -76,7 +78,7 @@ const ExerciseEditorPage = () => {
     );
 
     const ListFooterComponent = () => (
-        <Animated.View layout={LinearTransition.springify().damping(100).stiffness(200)}>
+        <Animated.View layout={LinearTransition.duration(200)}>
             <CustomButton onPress={handleAddSet} text={'Dodaj serię'} type={'secondary-add'} />
         </Animated.View>
     );
@@ -92,11 +94,12 @@ const ExerciseEditorPage = () => {
 
     return (
         <View style={{flex: 1}}>
-            <FlatList
+            <Animated.FlatList
                 ref={flatListRef}
                 data={sets}
                 keyExtractor={item => item?.uiId}
                 renderItem={renderSet}
+                itemLayoutAnimation={LinearTransition.duration(300)}
                 contentContainerStyle={style.flatListContainer}
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={ListHeaderComponent}
