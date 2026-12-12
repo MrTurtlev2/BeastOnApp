@@ -18,6 +18,9 @@ export type HomeStackParamList = {
     ExerciseScreen: {
         exercise: IExercise;
         completedSets?: number;
+        exercises?: IExercise[];
+        currentExerciseIndex?: number;
+        planUuid?: string | null;
     };
     BreakScreen: {
         exercise: IExercise;
@@ -26,6 +29,9 @@ export type HomeStackParamList = {
         totalSets: number;
         isLastSet: boolean;
         endsAt?: number;
+        exercises?: IExercise[];
+        currentExerciseIndex?: number;
+        planUuid?: string | null;
     };
 };
 

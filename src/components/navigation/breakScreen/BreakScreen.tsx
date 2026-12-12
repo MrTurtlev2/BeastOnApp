@@ -12,6 +12,8 @@ import {setAddBreakTimeHandler} from './breakTimerNotificationActions';
 import {useTranslation} from 'react-i18next';
 import {useAppNavigation} from '../../../constants/NavigationInterface';
 import CustomButton from '../../common/cuctomBtn/CustomButton';
+import {useAppDispatch, useAppSelector} from '../../../store';
+import {setBreakEndsAt, setCompletedSets} from '../../../store/currentTrainingSlice';
 
 const BREAK_DURATION = 20;
 const SIZE = 240;
@@ -30,6 +32,8 @@ type BreakScreenProps = {
             totalSets: number;
             isLastSet: boolean;
             endsAt?: number;
+            exercises?: IExercise[];
+            currentExerciseIndex?: number;
         };
     };
 };
@@ -53,26 +57,30 @@ const BreakScreen = ({route}: BreakScreenProps) => {
     const endsAtRef = useRef(route.params?.endsAt ?? Date.now() + initialDuration * 1000);
     const totalDurationRef = useRef(initialDuration);
     const timerStartedAtRef = useRef(Date.now());
-
     const progress = useSharedValue(0);
-
     const animatedProps = useAnimatedProps(() => ({
         strokeDashoffset: CIRCUMFERENCE * (1 - progress.value),
     }));
-
     const exercise = route.params?.exercise;
     const navigation = useAppNavigation<'BreakScreen'>();
+    const dispatch = useAppDispatch();
+    const trainingSession = useAppSelector(state => state.currentTraining.session);
+    const exercises = trainingSession?.exercises ?? route.params?.exercises ?? [exercise];
+    const currentExerciseIndex = trainingSession?.currentExerciseIndex ?? route.params?.currentExerciseIndex ?? 0;
+    const planUuid = trainingSession?.planUuid ?? route.params?.planUuid ?? null;
     const isLastSet = route.params?.isLastSet ?? false;
 
     const continueWorkout = () => {
+        const nextCompletedSets = (route.params?.setIndex ?? 0) + 1;
+        dispatch(setCompletedSets(nextCompletedSets));
         navigation.popToTop();
-        navigation.navigate(
-            'ExerciseScreen' as never,
-            {
-                exercise,
-                completedSets: (route.params?.setIndex ?? 0) + 1,
-            } as never,
-        );
+        navigation.navigate('ExerciseScreen', {
+            exercise,
+            completedSets: nextCompletedSets,
+            exercises,
+            currentExerciseIndex,
+            planUuid,
+        });
     };
 
     const displayEndNotification = async () => {
@@ -85,6 +93,9 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                 destination: 'ExerciseScreen',
                 exercise: JSON.stringify(exercise),
                 navigationRequestId: Date.now().toString(),
+                completedSets: (route.params?.setIndex ?? 0) + 1,
+                currentExerciseIndex: String(currentExerciseIndex),
+                planUuid: planUuid ?? '',
             },
             android: {
                 channelId: END_CHANNEL_ID,
@@ -116,6 +127,8 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                     totalSets: route.params?.totalSets ?? 1,
                     isLastSet: isLastSet ? 'true' : 'false',
                     navigationRequestId: `break-${route.params?.setIndex ?? 0}-${endsAtRef.current}`,
+                    currentExerciseIndex: String(currentExerciseIndex),
+                    planUuid: planUuid ?? '',
                 },
                 android: {
                     channelId: TIMER_CHANNEL_ID,
@@ -146,6 +159,7 @@ const BreakScreen = ({route}: BreakScreenProps) => {
 
     const handleAddTime = async (secondsToAdd: number) => {
         endsAtRef.current += secondsToAdd * 1000;
+        dispatch(setBreakEndsAt(endsAtRef.current));
         totalDurationRef.current += secondsToAdd;
         timerStartedAtRef.current =
             Date.now() - (totalDurationRef.current - Math.max(0, Math.ceil((endsAtRef.current - Date.now()) / 1000))) * 1000;
@@ -188,6 +202,7 @@ const BreakScreen = ({route}: BreakScreenProps) => {
             });
 
             endsAtRef.current = route.params?.endsAt ?? Date.now() + initialDuration * 1000;
+            dispatch(setBreakEndsAt(endsAtRef.current));
             totalDurationRef.current = Math.max(initialDuration, route.params?.duration ?? initialDuration);
             timerStartedAtRef.current = endsAtRef.current - totalDurationRef.current * 1000;
 
@@ -276,7 +291,7 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                     {secondsLeft === 0 && (
                         <CustomButton
                             onPress={continueWorkout}
-                            text={isLastSet ? t('exerciseCompleteTitle') : t('returnToExercise')}
+                            text={isLastSet ? t('exerciseCompleteTitle') : 'Kolejne ćwiczenie'}
                             style={{
                                 position: 'absolute',
                                 top: 660,

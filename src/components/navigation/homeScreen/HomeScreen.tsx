@@ -20,6 +20,7 @@ import CircleBtn from '../../common/CircleBtn/CircleBtn';
 import KebabMenuSvg from '../../../assets/images/svg/common/KebabMenuSvg';
 import {style} from './Style';
 import {isToday} from 'date-fns';
+import {startTraining} from '../../../store/currentTrainingSlice';
 
 export default function HomeScreen() {
     const navigation = useAppNavigation<'HomeMain'>();
@@ -42,9 +43,23 @@ export default function HomeScreen() {
         return trainingPlans.find(item => item.daysOfWeek.includes(selectedDay));
     }, [selectedDay, trainingPlans]);
 
-    const navigateToExercise = useCallback((item: IExercise) => {
-        navigation.push('ExerciseScreen', {exercise: item});
-    }, []);
+    const navigateToExercise = (exercise: IExercise, currentExerciseIndex: number) => {
+        const exercises = planForToday?.exercises ?? [exercise];
+        dispatch(
+            startTraining({
+                planUuid: planForToday?.uuid,
+                exercises,
+                currentExerciseIndex,
+                startedAt: Date.now(),
+            }),
+        );
+        navigation.push('ExerciseScreen', {
+            exercise,
+            currentExerciseIndex,
+            exercises,
+            planUuid: planForToday?.uuid,
+        });
+    };
 
     const onCreatePlan = useCallback(() => {
         navigation.navigate('AddPlanScreen', {selectedDay: selectedDay});
@@ -119,16 +134,15 @@ export default function HomeScreen() {
     );
 
     const renderExerciseItem = useCallback(
-        ({item}: {item: IExercise}) => (
-            <ExerciseBar exercise={item} onPress={() => navigateToExercise(item)} containerStyle={{marginHorizontal: 25}} />
+        ({item, index}: {item: IExercise; index: number}) => (
+            <ExerciseBar exercise={item} onPress={() => navigateToExercise(item, index)} containerStyle={{marginHorizontal: 25}} />
         ),
-        [],
+        [navigateToExercise],
     );
 
     return (
         <Layout hasBurger>
             <SyncDebugModal />
-
             <Animated.FlatList
                 ListHeaderComponent={headerElement}
                 data={planForToday?.exercises || []}

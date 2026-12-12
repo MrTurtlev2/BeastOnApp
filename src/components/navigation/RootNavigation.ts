@@ -1,8 +1,35 @@
 import {createNavigationContainerRef} from '@react-navigation/native';
+import store from '../../store';
+import {IExercise} from '../../constants/interfaces';
+import {startTraining} from '../../store/currentTrainingSlice';
 
 export const navigationRef = createNavigationContainerRef();
 
 type NotificationNavigationData = {[key: string]: string | undefined};
+
+const parseExerciseList = (rawExercises: string | undefined, exercise: IExercise): IExercise[] => {
+    if (!rawExercises) return [exercise];
+    try {
+        const parsed = JSON.parse(rawExercises);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [exercise];
+    } catch {
+        return [exercise];
+    }
+};
+
+const getNotificationExerciseList = (data: NotificationNavigationData, exercise: IExercise): IExercise[] => {
+    const planUuid = data.planUuid || null;
+    const session = store.getState().currentTraining.session;
+    if (session?.planUuid === planUuid && session.exercises.length > 0) {
+        return session.exercises;
+    }
+    return parseExerciseList(data.exercises, exercise);
+};
+
+const getNotificationSessionStartedAt = (planUuid: string | null) => {
+    const session = store.getState().currentTraining.session;
+    return session?.planUuid === planUuid ? session.startedAt : Date.now();
+};
 
 let pendingExerciseNotification: NotificationNavigationData | null = null;
 let lastHandledNotificationId: string | undefined;
@@ -36,8 +63,21 @@ export function processPendingNotificationNavigation() {
     if (breakData?.exercise && navigationRef.isReady()) {
         try {
             const exercise = JSON.parse(breakData.exercise);
+            const exercises = getNotificationExerciseList(breakData, exercise);
+            const currentExerciseIndex = Number(breakData.currentExerciseIndex ?? 0);
             const endsAt = Number(breakData.endsAt);
             const duration = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+            const planUuid = breakData.planUuid || null;
+            store.dispatch(
+                startTraining({
+                    planUuid,
+                    exercises,
+                    currentExerciseIndex,
+                    completedSets: Number(breakData.setIndex ?? 0),
+                    breakEndsAt: endsAt,
+                    startedAt: getNotificationSessionStartedAt(planUuid),
+                }),
+            );
             navigationRef.resetRoot({
                 index: 0,
                 routes: [
@@ -52,7 +92,16 @@ export function processPendingNotificationNavigation() {
                                         index: 2,
                                         routes: [
                                             {name: 'HomeMain'},
-                                            {name: 'ExerciseScreen', params: {exercise, completedSets: Number(breakData.setIndex ?? 0)}},
+                                            {
+                                                name: 'ExerciseScreen',
+                                                params: {
+                                                    exercise,
+                                                    exercises,
+                                                    currentExerciseIndex,
+                                                    completedSets: Number(breakData.setIndex ?? 0),
+                                                    planUuid,
+                                                },
+                                            },
                                             {
                                                 name: 'BreakScreen',
                                                 params: {
@@ -62,6 +111,9 @@ export function processPendingNotificationNavigation() {
                                                     setIndex: Number(breakData.setIndex ?? 0),
                                                     totalSets: Number(breakData.totalSets ?? exercise.sets?.length ?? 1),
                                                     isLastSet: breakData.isLastSet === 'true',
+                                                    exercises,
+                                                    currentExerciseIndex,
+                                                    planUuid,
                                                 },
                                             },
                                         ],
@@ -85,6 +137,20 @@ export function processPendingNotificationNavigation() {
 
     try {
         const exercise = JSON.parse(data.exercise);
+        const exercises = getNotificationExerciseList(data, exercise);
+        const currentExerciseIndex = Number(data.currentExerciseIndex ?? 0);
+        const completedSets = Number(data.completedSets ?? 0);
+        const planUuid = data.planUuid || null;
+        store.dispatch(
+            startTraining({
+                planUuid,
+                exercises,
+                currentExerciseIndex,
+                completedSets,
+                startedAt: getNotificationSessionStartedAt(planUuid),
+            }),
+        );
+
         navigationRef.resetRoot({
             index: 0,
             routes: [
@@ -97,7 +163,13 @@ export function processPendingNotificationNavigation() {
                                 name: 'Home',
                                 state: {
                                     index: 1,
-                                    routes: [{name: 'HomeMain'}, {name: 'ExerciseScreen', params: {exercise}}],
+                                    routes: [
+                                        {name: 'HomeMain'},
+                                        {
+                                            name: 'ExerciseScreen',
+                                            params: {exercise, exercises, currentExerciseIndex, completedSets, planUuid},
+                                        },
+                                    ],
                                 },
                             },
                         ],
