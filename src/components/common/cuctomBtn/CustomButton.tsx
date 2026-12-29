@@ -13,6 +13,7 @@ interface ICustomButton {
     type?: CustomButtonTypes;
     style?: ViewStyle;
     isLoading?: boolean;
+    disabled?: boolean;
 }
 
 const buttonStyle = {
@@ -34,9 +35,14 @@ const textStyle = {
     text: styles.textOnly,
 };
 
-const CustomButton = ({onPress, text, type = 'primary', style, isLoading}: ICustomButton) => {
+const CustomButton = ({onPress, text, type = 'primary', style, isLoading, disabled = false}: ICustomButton) => {
     return (
-        <Pressable onPress={onPress} style={[buttonStyle[type], style]}>
+        <Pressable
+            onPress={onPress}
+            disabled={disabled}
+            accessibilityRole="button"
+            accessibilityState={{disabled}}
+            style={[buttonStyle[type], disabled && styles.disabledMain, style]}>
             {type === 'secondary-add' && <CustomIcon name={'plus'} font={IconFontEnum.Entypo} style={{marginBottom: -3, marginRight: 5}} />}
             {type === 'secondary-remove' && <CustomIcon name={'trash-2'} font={IconFontEnum.Feather} size={20} style={{marginRight: 10}} />}
             {type === 'special-timer' && <CustomIcon name={'clock-circle'} font={IconFontEnum.AntDesign} color={Colors.white} size={26} />}
@@ -45,7 +51,11 @@ const CustomButton = ({onPress, text, type = 'primary', style, isLoading}: ICust
                     <ClawMarksSvg size={80} rotateType={type} style={{position: 'absolute', left: -45, top: -28, opacity: 0.8}} />
                 </View>
             )}
-            {isLoading ? <ActivityIndicator color={Colors.white} size={'large'} /> : <Text style={textStyle[type]}>{text}</Text>}
+            {isLoading ? (
+                <ActivityIndicator color={Colors.white} size={'large'} />
+            ) : (
+                <Text style={[textStyle[type], disabled && styles.disabledText]}>{text}</Text>
+            )}
             {(type === 'special-timer' || type === 'special-claw') && (
                 <CustomIcon name="chevron-right" size={30} color={Colors.white} font={IconFontEnum.Entypo} />
             )}

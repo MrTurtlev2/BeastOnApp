@@ -34,7 +34,7 @@ export const handleRegisterAsync = async (email: string, password: string) => {
             return response?.data;
         }
     } catch (err) {
-        console.log(err.response.data);
+        console.log(err.response?.data ?? err.message);
         return null;
     }
 };

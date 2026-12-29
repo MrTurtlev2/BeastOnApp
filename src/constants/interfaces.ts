@@ -83,6 +83,7 @@ export interface ICircleBtn {
     isLoading?: boolean;
     textColor?: string;
     bgColor?: string;
+    borderColor?: string;
     size?: number;
     textSize?: number;
     accessibilityLabel?: string;

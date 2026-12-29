@@ -14,6 +14,8 @@ export const style = StyleSheet.create({
         backgroundColor: Colors.cardGrey,
     },
     index: {
+        minWidth: 24,
+        textAlign: 'center',
         fontSize: 28,
         fontFamily: Fonts.Marker,
         color: Colors.lightPink,

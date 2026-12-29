@@ -1,33 +1,33 @@
 import {StyleSheet} from 'react-native';
 import {Colors} from '../../../constants/Colors';
+import {Fonts} from '../../../constants/Fonts';
 
 export const Styles = (size: 'small' | 'default' = 'default') => {
+    const isSmall = size === 'small';
+
     return StyleSheet.create({
         wrapper: {
             width: '100%',
+            height: isSmall ? 52 : 60,
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: Colors.bgGrey,
-            borderRadius: 10,
-            paddingHorizontal: size === 'small' ? 10 : 20,
-            paddingVertical: 8,
-            marginVertical: 10,
-            boxShadow: `
-            inset -2px -5px 4px 0px rgba(26, 26, 26, 1),
-            inset 4px 6px 4px 0px rgba(6, 6, 6, 1)
-        `,
-        },
-        icon: {
-            marginRight: 12,
-            position: 'absolute',
-            left: 20,
+            gap: 14,
+            paddingHorizontal: isSmall ? 10 : 18,
+            marginVertical: isSmall ? 0 : 7,
+            borderRadius: isSmall ? 12 : 16,
+            borderWidth: isSmall ? 0 : 1,
+            borderColor: Colors.borderGrey,
+            backgroundColor: isSmall ? Colors.fieldGrey : Colors.inputGrey,
+            boxShadow: isSmall ? undefined : 'inset 0px 3px 8px 0px rgba(0, 0, 0, 0.5)',
         },
         input: {
             flex: 1,
-            fontSize: 20,
+            height: '100%',
+            paddingVertical: 0,
+            fontSize: isSmall ? 24 : 17,
+            fontFamily: isSmall ? Fonts.bold : Fonts.regular,
             color: Colors.white,
-            paddingLeft: size === 'small' ? 10 : 50,
-            textAlign: size === 'small' ? 'center' : 'left',
+            textAlign: isSmall ? 'center' : 'left',
         },
     });
 };

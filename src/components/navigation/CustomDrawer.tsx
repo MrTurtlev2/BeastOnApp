@@ -1,6 +1,9 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import DrawShapeSvg from '../../assets/images/svg/DrawerShapeSvg';
-import BurgerSvg from '../../assets/images/svg/BurgerSvg';
+import BurgerBtn from '../common/burgerBtn/BurgerBtn';
+import CustomIcon from '../common/customIcon/CustomIcon';
+import {IconFontEnum} from '../../constants/interfaces';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Fonts} from '../../constants/Fonts';
 import {Colors} from '../../constants/Colors';
 import * as SecureStore from 'expo-secure-store';
@@ -9,7 +12,8 @@ import {useTranslation} from 'react-i18next';
 import {DrawerContentComponentProps} from '@react-navigation/drawer';
 
 export default function CustomDrawer(props: DrawerContentComponentProps) {
-    const {navigation} = props;
+    const {navigation, state} = props;
+    const insets = useSafeAreaInsets();
     const appDispatch = useAppDispatch();
     const {t} = useTranslation();
 
@@ -19,63 +23,76 @@ export default function CustomDrawer(props: DrawerContentComponentProps) {
         appDispatch({type: 'RESET'});
     };
 
-    return (
-        <View style={{flex: 1}}>
-            <DrawShapeSvg />
+    const currentRoute = state.routeNames[state.index];
 
-            <TouchableOpacity onPress={() => navigation.closeDrawer()} style={styles.burgerBtn}>
-                <BurgerSvg />
-            </TouchableOpacity>
+    const items = [
+        {key: 'Home', label: t('Home'), icon: 'home', onPress: () => navigation.navigate('Home')},
+        {key: 'Account', label: t('myAccount'), icon: 'user', onPress: () => navigation.navigate('Account')},
+        ...(__DEV__
+            ? [{key: 'ComponentLibrary', label: 'DEV Biblioteka', icon: 'layers', onPress: () => navigation.navigate('ComponentLibrary')}]
+            : []),
+        {key: 'logOut', label: t('logOut'), icon: 'log-out', onPress: logout},
+    ];
+
+    return (
+        <View style={styles.main}>
+            <DrawShapeSvg />
+            <BurgerBtn
+                onPress={() => navigation.closeDrawer()}
+                accessibilityLabel={t('closeMenu')}
+                style={[styles.burgerBtn, {top: insets.top + 16}]}
+            />
             <View style={styles.container}>
-                {__DEV__ && (
-                    <TouchableOpacity onPress={() => navigation.navigate('ComponentLibrary')}>
-                        <Text style={styles.itemText}>{'DEV Biblioteka'}</Text>
-                    </TouchableOpacity>
-                )}
-                <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-                    <Text style={styles.itemText}>{t('Home')}</Text>
-                </TouchableOpacity>
-                {/*<View style={styles.separator} />*/}
-                {/*<TouchableOpacity onPress={() => navigation.navigate('Settings')}>*/}
-                {/*    <Text style={styles.itemText}>{t('settings')}</Text>*/}
-                {/*</TouchableOpacity>*/}
-                <View style={styles.separator} />
-                <TouchableOpacity onPress={() => navigation.navigate('Account')}>
-                    <Text style={styles.itemText}>{t('myAccount')}</Text>
-                </TouchableOpacity>
-                <View style={styles.separator} />
-                <TouchableOpacity onPress={logout}>
-                    <Text style={styles.itemText}>{t('logOut')}</Text>
-                </TouchableOpacity>
+                {items.map(({key, label, icon, onPress}) => {
+                    const isActive = key === currentRoute;
+                    return (
+                        <TouchableOpacity
+                            key={key}
+                            onPress={onPress}
+                            accessibilityRole="button"
+                            accessibilityState={{selected: isActive}}
+                            style={styles.item}>
+                            <CustomIcon name={icon} font={IconFontEnum.Feather} color={Colors.lightPink} />
+                            <Text style={[styles.itemText, isActive && styles.activeItemText]}>{label}</Text>
+                        </TouchableOpacity>
+                    );
+                })}
             </View>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
+    main: {
+        flex: 1,
+    },
     burgerBtn: {
         position: 'absolute',
         zIndex: 1,
         right: 0,
-        top: 40,
-        alignItems: 'center',
-        justifyContent: 'center',
     },
     container: {
-        flex: 1,
         position: 'absolute',
-        top: 150,
+        top: 170,
         right: 0,
+        width: 200,
+    },
+    item: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+        minHeight: 68,
+        borderBottomWidth: 1,
+        borderBottomColor: Colors.borderGrey,
     },
     itemText: {
+        flex: 1,
+        fontSize: 20,
         fontFamily: Fonts.regular,
         color: Colors.white,
-        fontSize: 20,
     },
-    separator: {
-        height: 1,
-        width: 150,
-        backgroundColor: '#4E4E4E',
-        marginVertical: 30,
+    activeItemText: {
+        fontFamily: Fonts.bold,
+        color: Colors.lightPink,
     },
 });

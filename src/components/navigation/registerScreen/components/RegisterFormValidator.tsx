@@ -15,10 +15,10 @@ const RegisterFormValidator = ({isValid, text}: IRegisterFormValidator) => {
             <CustomIcon
                 name={isValid ? 'check' : 'dot-single'}
                 font={IconFontEnum.Entypo}
-                size={isValid ? 22 : 20}
-                color={isValid ? Colors.pink || '#D04C63' : '#6E6E73'}
+                size={18}
+                color={isValid ? Colors.lightPink : Colors.lightGrey}
             />
-            <Text style={[styles.text, isValid && styles.textValid]}>{text || 'fallback text'}</Text>
+            <Text style={[styles.text, isValid && styles.textValid]}>{text}</Text>
         </View>
     );
 };
@@ -27,17 +27,19 @@ export default RegisterFormValidator;
 
 const styles = StyleSheet.create({
     main: {
+        width: '50%',
         flexDirection: 'row',
         alignItems: 'center',
-        paddingVertical: 5,
+        gap: 6,
+        paddingVertical: 4,
     },
     text: {
-        fontSize: 15,
-        color: '#8E8E93',
-        marginLeft: 10,
-        fontFamily: Fonts.bold,
+        flex: 1,
+        fontSize: 13,
+        fontFamily: Fonts.regular,
+        color: Colors.mutedText,
     },
     textValid: {
-        color: '#F5F5F7',
+        color: Colors.dirtyWhite,
     },
 });

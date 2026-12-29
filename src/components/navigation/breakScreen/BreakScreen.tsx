@@ -56,7 +56,7 @@ const BreakScreen = () => {
 
     return (
         <Layout hasBackArrow bgImageType="break" onGoBack={endBreak}>
-            <CustomButton onPress={endBreak} text={t('skip')} type="text" style={{...styles.skipBtn, top: insets.top}} />
+            <CustomButton onPress={endBreak} text={t('skip')} type="text" style={{...styles.skipBtn, top: insets.top + 12}} />
 
             <View style={[styles.timerContainer, {marginTop: Math.min(400, height * 0.45)}]}>
                 <Svg width={TIMER_SIZE} height={TIMER_SIZE}>

@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
+import i18n from '../language/i18n';
 import notifee, {AndroidImportance, AndroidVisibility} from '@notifee/react-native';
 import store, {useAppSelector} from '../store';
 import {CurrentBreak, getBreakMsLeft} from '../store/currentTrainingSlice';
@@ -30,7 +31,7 @@ const prepareNotifications = async () => {
     await notifee.requestPermission();
     await notifee.createChannel({
         id: TIMER_CHANNEL_ID,
-        name: 'Przerwa (cicha)',
+        name: i18n.t('breakChannel'),
         importance: AndroidImportance.LOW,
         visibility: AndroidVisibility.PUBLIC,
         sound: undefined,
@@ -38,7 +39,7 @@ const prepareNotifications = async () => {
     });
     await notifee.createChannel({
         id: END_CHANNEL_ID,
-        name: 'Koniec przerwy',
+        name: i18n.t('breakEndChannel'),
         importance: AndroidImportance.HIGH,
         sound: 'default',
         vibration: true,

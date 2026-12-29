@@ -26,13 +26,6 @@ export const style = StyleSheet.create({
         color: Colors.mutedText,
         textAlign: 'center',
     },
-    planName: {
-        fontSize: 16,
-        lineHeight: 26,
-        fontFamily: Fonts.regular,
-        color: Colors.mutedText,
-        marginLeft: 44, // miejsce na strzałkę powrotu
-    },
     setProgress: {
         fontSize: 18,
         fontFamily: Fonts.bold,

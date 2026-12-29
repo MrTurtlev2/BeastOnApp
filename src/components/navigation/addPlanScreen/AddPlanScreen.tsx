@@ -2,6 +2,8 @@ import Layout from '../../common/layout/Layout';
 import PagerView from 'react-native-pager-view';
 import {SetStateAction, useRef, useState} from 'react';
 import {View} from 'react-native';
+import {useTranslation} from 'react-i18next';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import PlanOverviewPage from './pages/PlanOverviewPage';
 import ExerciseEditorPage from './pages/ExerciseEditorPage';
 import {RouteProp, useRoute} from '@react-navigation/core';
@@ -17,14 +19,16 @@ const AddPlanScreenContent = ({pagerRef}) => {
     const bottomSheetRef = useRef<BottomSheet>(null);
     const validationBottomSheetRef = useRef<BottomSheet>(null);
 
+    const {t} = useTranslation();
+    const insets = useSafeAreaInsets();
     const navigation = useNavigation();
-    const {onSavePlan, setDaysOfWeek} = usePlanForm();
+    const {onSavePlan, setDaysOfWeek, initialPlanUuid, planName, exercises, cancelExercise} = usePlanForm();
     const [page, setPage] = useState(0);
     const [dayToReassign, setDayToReassign] = useState<number | null>(null);
 
     const onGoBack = () => {
         if (page === 1) {
-            pagerRef.current?.setPage(0);
+            cancelExercise();
             return;
         }
         bottomSheetRef.current?.expand();
@@ -36,8 +40,15 @@ const AddPlanScreenContent = ({pagerRef}) => {
         setDayToReassign(null);
     };
 
+    const backLabel = initialPlanUuid && planName ? t('planLabel', {name: planName, interpolation: {escapeValue: false}}) : t('yourPlans');
+
     return (
-        <Layout hasBackArrow bgImageType="left-top" customStyle={{flex: 1, paddingTop: 80}} onGoBack={onGoBack}>
+        <Layout
+            hasBackArrow
+            backLabel={backLabel}
+            bgImageType="right-center"
+            customStyle={{paddingTop: insets.top + 80}}
+            onGoBack={onGoBack}>
             {/*@ts-ignore*/}
             <PagerView
                 ref={pagerRef}
@@ -60,6 +71,7 @@ const AddPlanScreenContent = ({pagerRef}) => {
             <CustomBottomSheet ref={bottomSheetRef}>
                 <ExitWithChangesBottomSheet
                     onExitWithSave={onSavePlan}
+                    isSaveDisabled={!exercises.length}
                     onExitWithoutSave={() => navigation.goBack()}
                     onCancel={() => bottomSheetRef.current.close()}
                 />

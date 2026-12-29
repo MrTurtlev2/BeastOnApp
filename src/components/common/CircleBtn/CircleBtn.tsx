@@ -11,6 +11,7 @@ export default function CircleBtn({
     isLoading = false,
     textColor,
     bgColor,
+    borderColor,
     size = 100,
     textSize,
     accessibilityLabel,
@@ -31,6 +32,7 @@ export default function CircleBtn({
                         borderRadius: size / 2,
                     },
                     bgColor && {backgroundColor: bgColor},
+                    borderColor && {borderWidth: 1, borderColor},
                 ]}>
                 {!isLoading && icon}
                 {text && !isLoading && (

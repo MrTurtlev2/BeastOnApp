@@ -1,62 +1,32 @@
-import {Pressable, StyleSheet, Text, TouchableOpacity} from 'react-native';
-import {Colors} from '../../../../constants/Colors';
-import {Fonts} from '../../../../constants/Fonts';
+import {TouchableOpacity} from 'react-native';
+import {useTranslation} from 'react-i18next';
 import CustomIcon from '../../../common/customIcon/CustomIcon';
-import {IconFontEnum} from '../../../../constants/interfaces';
+import ExerciseBar from '../../homeScreen/elements/ExerciseBar/ExerciseBar';
+import {IconFontEnum, IExercise} from '../../../../constants/interfaces';
+import {Colors} from '../../../../constants/Colors';
 
-interface ExerciseBar {
-    exerciseName: string;
+interface INewExerciseBar {
+    exercise: IExercise;
+    index: number;
     onPress: () => void;
-    index?: number;
     isEditMode: boolean;
     onDelete: () => void;
 }
 
-const NewExerciseBar = ({index, exerciseName, onPress, isEditMode, onDelete}: ExerciseBar) => {
-    return (
-        <Pressable onPress={onPress} style={style.main}>
-            {index && <Text style={style.indexIndicator}>{index}</Text>}
-            <Text numberOfLines={2} style={style.exerciseName}>
-                {exerciseName}
-            </Text>
-            {isEditMode ? (
-                <TouchableOpacity onPress={onDelete}>
-                    <CustomIcon name="trash-2" size={30} font={IconFontEnum.Feather} />
-                </TouchableOpacity>
-            ) : (
-                <CustomIcon name="chevron-right" size={40} color={'#4A4A4A'} font={IconFontEnum.Entypo} />
-            )}
-        </Pressable>
-    );
-};
+const NewExerciseBar = ({index, exercise, onPress, isEditMode, onDelete}: INewExerciseBar) => {
+    const {t} = useTranslation();
 
-const style = StyleSheet.create({
-    main: {
-        borderRadius: 10,
-        backgroundColor: '#1C1C1C',
-        paddingVertical: 16,
-        paddingLeft: 20,
-        paddingRight: 10,
-        marginBottom: 30,
-        overflow: 'hidden',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        borderColor: '#5D5D5D25',
-        borderWidth: 2,
-    },
-    indexIndicator: {
-        color: Colors.pink,
-        fontFamily: Fonts.regular,
-        fontSize: 40,
-    },
-    exerciseName: {
-        fontSize: 18,
-        fontFamily: Fonts.regular,
-        color: Colors.white,
-        flex: 1,
-        marginLeft: 30,
-    },
-});
+    const deleteButton = (
+        <TouchableOpacity
+            onPress={onDelete}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('removeExercise')}: ${exercise.name}`}>
+            <CustomIcon name="trash-2" size={24} color={Colors.lightPink} font={IconFontEnum.Feather} />
+        </TouchableOpacity>
+    );
+
+    return <ExerciseBar exercise={exercise} index={index} onPress={onPress} rightElement={isEditMode ? deleteButton : undefined} />;
+};
 
 export default NewExerciseBar;

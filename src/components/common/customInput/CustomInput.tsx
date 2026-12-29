@@ -4,6 +4,7 @@ import {Colors} from '../../../constants/Colors';
 import CustomIcon from '../customIcon/CustomIcon';
 import {IconFontEnum, ICustomInput} from '../../../constants/interfaces';
 import {useState} from 'react';
+import {useTranslation} from 'react-i18next';
 
 const CustomInput = ({
     onChangeText,
@@ -20,7 +21,9 @@ const CustomInput = ({
     textContentType,
     importantForAutofill = 'no',
     size = 'default',
+    accessibilityLabel = placeholder,
 }: ICustomInput) => {
+    const {t} = useTranslation();
     const styles = Styles(size);
     const [isSecureTextEntry, setIsSecureTextEntry] = useState(secureTextEntry);
 
@@ -30,9 +33,10 @@ const CustomInput = ({
 
     return (
         <View style={[styles.wrapper, containerStyle]}>
-            <CustomIcon name={iconName} font={iconFont} size={iconSize || 40} color={iconColor || '#D04C63'} style={styles.icon} />
+            {iconFont && <CustomIcon name={iconName} font={iconFont} size={iconSize || 24} color={iconColor || Colors.lightPink} />}
             <TextInput
-                placeholderTextColor={Colors.placeholderColor}
+                placeholderTextColor={Colors.lightGrey}
+                accessibilityLabel={accessibilityLabel}
                 placeholder={placeholder}
                 style={styles.input}
                 onChangeText={onChangeText}
@@ -44,8 +48,17 @@ const CustomInput = ({
                 secureTextEntry={isSecureTextEntry}
             />
             {secureTextEntry && (
-                <Pressable onPress={changePasswordVisibility} style={{zIndex: 2}}>
-                    <CustomIcon name={isSecureTextEntry ? 'eye' : 'eye-with-line'} font={IconFontEnum.Entypo} size={40} color={'#D04C63'} />
+                <Pressable
+                    onPress={changePasswordVisibility}
+                    hitSlop={12}
+                    accessibilityRole="button"
+                    accessibilityLabel={t(isSecureTextEntry ? 'showPassword' : 'hidePassword')}>
+                    <CustomIcon
+                        name={isSecureTextEntry ? 'eye' : 'eye-with-line'}
+                        font={IconFontEnum.Entypo}
+                        size={24}
+                        color={Colors.lightPink}
+                    />
                 </Pressable>
             )}
         </View>

@@ -64,11 +64,8 @@ const CurrentSet = ({session}: {session: CurrentTrainingSession}) => {
     return (
         <>
             <ScrollView
-                contentContainerStyle={[style.content, {paddingTop: insets.top + 16, paddingBottom: 16}]}
+                contentContainerStyle={[style.content, {paddingTop: insets.top + 80, paddingBottom: 16}]}
                 showsVerticalScrollIndicator={false}>
-                <Text style={style.planName} numberOfLines={1}>
-                    {t('planLabel', {name: session.planName, interpolation: {escapeValue: false}})}
-                </Text>
                 <Text style={style.title}>{exercise.name}</Text>
                 <EnergyBlocks total={exercise.sets.length} activeCount={setIndex + 1} />
                 <Text style={style.setProgress}>

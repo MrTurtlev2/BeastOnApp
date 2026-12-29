@@ -1,8 +1,10 @@
-import {BackHandler, Image, StyleProp, TouchableOpacity, View} from 'react-native';
+import {BackHandler, Image, StyleProp, Text, TouchableOpacity, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {DrawerNavigationProp} from '@react-navigation/drawer';
-import BurgerSvg from '../../../assets/images/svg/BurgerSvg';
-import BackArrowSvg from '../../../assets/images/svg/BackArrowSvg';
+import BurgerBtn from '../burgerBtn/BurgerBtn';
+import CustomIcon from '../customIcon/CustomIcon';
+import {IconFontEnum} from '../../../constants/interfaces';
+import {useTranslation} from 'react-i18next';
 import {style} from './Style';
 import TopLeftMainMonkey from '../../../assets/images/png/layout/top-left-main-monkey.png';
 import RightCenterMainMonkey from '../../../assets/images/png/layout/right-center-main-monkey.png';
@@ -17,6 +19,7 @@ type LayoutProps = {
     children?: ReactNode;
     hasBurger?: boolean;
     hasBackArrow?: boolean;
+    backLabel?: string;
     bgImageType?: 'left-top' | 'right-center' | 'top-center' | 'left-bottom' | 'break' | 'none';
     customStyle?: StyleProp<any>;
     onGoBack?: () => void;
@@ -27,12 +30,14 @@ export default function Layout({
     children,
     hasBurger = false,
     hasBackArrow = false,
+    backLabel,
     bgImageType = 'left-top',
     customStyle,
     onGoBack,
     horizontalSpace,
 }: LayoutProps) {
     const navigation = useNavigation<DrawerNavigationProp<any>>();
+    const {t} = useTranslation();
     const insets = useSafeAreaInsets();
     const navigationIconPosition = insets.top + 16;
 
@@ -75,14 +80,25 @@ export default function Layout({
         <View style={[style.main, horizontalSpace && {paddingHorizontal: 20}, customStyle]}>
             {handleBgImage()}
             {hasBurger && (
-                <TouchableOpacity onPress={handleBurgerPress} style={[style.burgerBtn, {top: navigationIconPosition}]}>
-                    <BurgerSvg width={24} height={24} viewBox="4 0 26.25 26.25" color={Colors.lightPink} />
-                </TouchableOpacity>
+                <BurgerBtn
+                    onPress={handleBurgerPress}
+                    accessibilityLabel={t('openMenu')}
+                    style={[style.burgerBtn, {top: navigationIconPosition}]}
+                />
             )}
             {hasBackArrow && (
-                <TouchableOpacity onPress={handleBackArrow} style={[style.backArrowBtn, {top: navigationIconPosition}]}>
-                    <BackArrowSvg />
+                <TouchableOpacity
+                    onPress={handleBackArrow}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('goBack')}
+                    style={[style.backArrowBtn, {top: navigationIconPosition}]}>
+                    <CustomIcon name="chevron-left" font={IconFontEnum.Feather} size={28} color={Colors.dirtyWhite} />
                 </TouchableOpacity>
+            )}
+            {hasBackArrow && !!backLabel && (
+                <Text style={[style.backLabel, {top: navigationIconPosition}]} numberOfLines={1}>
+                    {backLabel}
+                </Text>
             )}
             {children}
         </View>

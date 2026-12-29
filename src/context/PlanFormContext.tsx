@@ -7,6 +7,8 @@ import {addToOutbox} from '../store/outboxSlice';
 import {triggerSync} from '../store/syncEngine';
 import {navigationRef} from '../components/navigation/RootNavigation';
 import store from '../store';
+import i18n from '../language/i18n';
+import {Toast} from 'toastify-react-native';
 
 export type ExerciseSetUI = {
     uiId: string;
@@ -166,6 +168,10 @@ export const PlanFormProvider = ({children, pagerRef, initialPlan, isUpdateMode}
     };
 
     const onSavePlan = async () => {
+        if (!planObject.name) {
+            Toast.show({type: 'error', text1: i18n.t('emptyPlanName')});
+            return;
+        }
         if (isUpdateMode) {
             const updatedPlan = {...planObject, uuid: initialPlan.uuid};
             store.dispatch(updateTrainingPlan({...updatedPlan, synced: false}));

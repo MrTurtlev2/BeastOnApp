@@ -70,6 +70,13 @@ export const styles = StyleSheet.create({
         minHeight: 44,
         paddingVertical: 10,
     },
+    disabledMain: {
+        backgroundColor: Colors.disabledRed,
+        boxShadow: [],
+    },
+    disabledText: {
+        color: Colors.lightGrey,
+    },
     primaryText: {
         ...text,
         color: Colors.white,

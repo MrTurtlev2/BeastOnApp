@@ -7,6 +7,7 @@ import {mmkvStorage} from './mmkvStorage';
 import Reactotron from './ReactotronConfig';
 import outboxSlice from './outboxSlice';
 import currentTrainingReducer from './currentTrainingSlice';
+import settingsReducer from './settingsSlice';
 
 // v1: sesja treningu ma nowy kształt, więc sesja zapisana przez starszą wersję aplikacji jest odrzucana
 const migrations = {
@@ -18,7 +19,7 @@ const persistConfig = {
     version: 1,
     migrate: createMigrate(migrations),
     storage: mmkvStorage,
-    whitelist: ['user', 'trainingPlans', 'outbox', 'currentTraining'],
+    whitelist: ['user', 'trainingPlans', 'outbox', 'currentTraining', 'settings'],
 };
 
 const combinedReducer = combineReducers({
@@ -26,11 +27,13 @@ const combinedReducer = combineReducers({
     trainingPlans: trainingPlansReducer,
     outbox: outboxSlice,
     currentTraining: currentTrainingReducer,
+    settings: settingsReducer,
 });
 
 const rootReducer = (state, action: Action) => {
     if (action.type === 'RESET') {
-        state = {};
+        // Ustawienia należą do telefonu, nie do konta, więc zostają po wylogowaniu
+        state = {settings: state.settings};
     }
     return combinedReducer(state, action);
 };

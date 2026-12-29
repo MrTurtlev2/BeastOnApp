@@ -1,3 +1,4 @@
+import {ReactNode} from 'react';
 import {style} from './Style';
 import {Text, TouchableOpacity, View} from 'react-native';
 import {IconFontEnum, IExercise, IExerciseSet} from '../../../../../constants/interfaces';
@@ -9,6 +10,7 @@ interface IExerciseBar {
     exercise: IExercise;
     index: number;
     onPress: () => void;
+    rightElement?: ReactNode;
 }
 
 const formatRange = (values: number[]) => {
@@ -20,7 +22,7 @@ const formatRange = (values: number[]) => {
 const formatSets = (sets: IExerciseSet[]) =>
     `${formatRange(sets.map(set => set.weight))} kg × ${formatRange(sets.map(set => set.repetitions))}`;
 
-const ExerciseBar = ({exercise, index, onPress}: IExerciseBar) => {
+const ExerciseBar = ({exercise, index, onPress, rightElement}: IExerciseBar) => {
     const plural = usePlural();
     const sets = exercise.sets ?? [];
 
@@ -36,7 +38,7 @@ const ExerciseBar = ({exercise, index, onPress}: IExerciseBar) => {
                     {sets.length > 0 && ` · ${formatSets(sets)}`}
                 </Text>
             </View>
-            <CustomIcon name="chevron-right" size={24} color={Colors.mutedText} font={IconFontEnum.Feather} />
+            {rightElement ?? <CustomIcon name="chevron-right" size={24} color={Colors.mutedText} font={IconFontEnum.Feather} />}
         </TouchableOpacity>
     );
 };
