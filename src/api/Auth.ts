@@ -101,6 +101,17 @@ export const handleAutoLogin = async () => {
     }
 };
 
+export const removeAccountAsync = async (): Promise<boolean> => {
+    try {
+        await api.delete('/api/user/remove-account', {timeout: 15000});
+        return true;
+    } catch (err) {
+        // komunikat o błędzie pokazuje interceptor w api/config.ts
+        console.log('Usuwanie konta nieudane:', err);
+        return false;
+    }
+};
+
 export const configureGoogleSignIn = () => {
     GoogleSignin.configure({
         webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,

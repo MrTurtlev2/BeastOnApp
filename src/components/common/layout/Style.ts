@@ -43,9 +43,19 @@ export const style = StyleSheet.create({
         left: 0,
         bottom: 0,
     },
+    bgImageBreak: {
+        position: 'absolute',
+        top: 80,
+        width: '100%',
+        height: 420,
+    },
     burgerBtn: {
         ...absoluteBtnBase,
         right: 20,
+        width: 48,
+        height: 48,
+        borderRadius: 14,
+        backgroundColor: Colors.cardGrey,
     },
     backArrowBtn: {
         ...absoluteBtnBase,

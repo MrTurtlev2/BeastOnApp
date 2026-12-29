@@ -1,17 +1,7 @@
-type AddBreakTimeHandler = () => Promise<void>;
-
-let addBreakTimeHandler: AddBreakTimeHandler | undefined;
-
-export function setAddBreakTimeHandler(handler: AddBreakTimeHandler) {
-    addBreakTimeHandler = handler;
-
-    return () => {
-        if (addBreakTimeHandler === handler) {
-            addBreakTimeHandler = undefined;
-        }
-    };
-}
+import store from '../../../store';
+import {addBreakTime} from '../../../store/currentTrainingSlice';
+import {BREAK_EXTRA_TIME} from '../../../hooks/useBreakTimer';
 
 export async function handleAddBreakTimeAction() {
-    await addBreakTimeHandler?.();
+    store.dispatch(addBreakTime(BREAK_EXTRA_TIME));
 }

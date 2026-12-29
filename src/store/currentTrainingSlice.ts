@@ -1,22 +1,29 @@
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
-import {IExercise} from '../constants/interfaces';
+import {IExercise, IExerciseSet} from '../constants/interfaces';
+
+export type CurrentBreak = {
+    endsAt: number;
+    duration: number; // sekundy
+    pausedMsLeft: number | null; // null = przerwa trwa
+};
 
 export type CurrentTrainingSession = {
     planUuid: string | null;
+    planName: string;
     exercises: IExercise[];
     currentExerciseIndex: number;
-    completedSets: number;
+    completedSets: number[]; // liczba zaliczonych serii dla każdego ćwiczenia
     startedAt: number;
-    breakEndsAt: number | null;
+    currentBreak: CurrentBreak | null;
 };
 
 type StartTrainingPayload = {
     planUuid?: string | null;
+    planName?: string;
     exercises: IExercise[];
-    currentExerciseIndex?: number;
-    completedSets?: number;
-    startedAt?: number;
-    breakEndsAt?: number | null;
+    currentExerciseIndex: number;
+    completedSets?: number[];
+    startedAt: number;
 };
 
 type CurrentTrainingState = {
@@ -25,35 +32,89 @@ type CurrentTrainingState = {
 
 const initialState: CurrentTrainingState = {session: null};
 
+export const getBreakMsLeft = (currentBreak: CurrentBreak | null) => {
+    if (!currentBreak) return 0;
+    return Math.max(0, currentBreak.pausedMsLeft ?? currentBreak.endsAt - Date.now());
+};
+
+export const isExerciseDone = (session: CurrentTrainingSession, index: number) =>
+    session.completedSets[index] >= session.exercises[index].sets.length;
+
+export const getDoneExercisesCount = (session: CurrentTrainingSession) =>
+    session.exercises.filter((_, index) => isExerciseDone(session, index)).length;
+
+export const isTrainingDone = (session: CurrentTrainingSession) => getDoneExercisesCount(session) === session.exercises.length;
+
+// Pierwsze niezrobione ćwiczenie po obecnym, a jeśli takich nie ma - od początku planu.
+export const getNextExerciseIndex = (session: CurrentTrainingSession) => {
+    const {exercises, currentExerciseIndex} = session;
+    const indexesInOrder = exercises.map((_, offset) => (currentExerciseIndex + 1 + offset) % exercises.length);
+    return indexesInOrder.find(index => !isExerciseDone(session, index)) ?? currentExerciseIndex;
+};
+
 const currentTrainingSlice = createSlice({
     name: 'currentTraining',
     initialState,
     reducers: {
         startTraining(state, action: PayloadAction<StartTrainingPayload>) {
-            const payload = action.payload;
+            const {planUuid, planName, exercises, currentExerciseIndex, completedSets, startedAt} = action.payload;
             state.session = {
-                planUuid: payload.planUuid ?? null,
-                exercises: payload.exercises,
-                currentExerciseIndex: payload.currentExerciseIndex ?? 0,
-                completedSets: payload.completedSets ?? 0,
-                startedAt: payload.startedAt ?? 0,
-                breakEndsAt: payload.breakEndsAt ?? null,
+                planUuid: planUuid ?? null,
+                planName: planName ?? '',
+                exercises,
+                currentExerciseIndex,
+                completedSets: exercises.map((exercise, index) => Math.min(completedSets?.[index] ?? 0, exercise.sets.length)),
+                startedAt,
+                currentBreak: null,
             };
         },
         setCurrentExerciseIndex(state, action: PayloadAction<number>) {
             if (!state.session) return;
             state.session.currentExerciseIndex = action.payload;
-            state.session.completedSets = 0;
-            state.session.breakEndsAt = null;
+            state.session.currentBreak = null;
         },
-        setCompletedSets(state, action: PayloadAction<number>) {
+        completeSet(state, action: PayloadAction<IExerciseSet>) {
             if (!state.session) return;
-            state.session.completedSets = Math.max(0, action.payload);
-            state.session.breakEndsAt = null;
+            const {exercises, completedSets, currentExerciseIndex} = state.session;
+            const setIndex = completedSets[currentExerciseIndex];
+            if (setIndex >= exercises[currentExerciseIndex].sets.length) return;
+            exercises[currentExerciseIndex].sets[setIndex] = action.payload;
+            completedSets[currentExerciseIndex] = setIndex + 1;
         },
-        setBreakEndsAt(state, action: PayloadAction<number | null>) {
+        startBreak(state, action: PayloadAction<number>) {
             if (!state.session) return;
-            state.session.breakEndsAt = action.payload;
+            state.session.currentBreak = {
+                endsAt: Date.now() + action.payload * 1000,
+                duration: action.payload,
+                pausedMsLeft: null,
+            };
+        },
+        addBreakTime(state, action: PayloadAction<number>) {
+            const currentBreak = state.session?.currentBreak;
+            if (!currentBreak) return;
+            const msLeft = getBreakMsLeft(currentBreak);
+            const newMsLeft = msLeft + action.payload * 1000;
+            currentBreak.duration = msLeft === 0 ? action.payload : currentBreak.duration + action.payload;
+            if (currentBreak.pausedMsLeft === null) {
+                currentBreak.endsAt = Date.now() + newMsLeft;
+            } else {
+                currentBreak.pausedMsLeft = newMsLeft;
+            }
+        },
+        pauseBreak(state) {
+            const currentBreak = state.session?.currentBreak;
+            if (!currentBreak || currentBreak.pausedMsLeft !== null) return;
+            currentBreak.pausedMsLeft = getBreakMsLeft(currentBreak);
+        },
+        resumeBreak(state) {
+            const currentBreak = state.session?.currentBreak;
+            if (!currentBreak || currentBreak.pausedMsLeft === null) return;
+            currentBreak.endsAt = Date.now() + currentBreak.pausedMsLeft;
+            currentBreak.pausedMsLeft = null;
+        },
+        clearBreak(state) {
+            if (!state.session) return;
+            state.session.currentBreak = null;
         },
         clearCurrentTraining(state) {
             state.session = null;
@@ -61,7 +122,16 @@ const currentTrainingSlice = createSlice({
     },
 });
 
-export const {startTraining, setCurrentExerciseIndex, setCompletedSets, setBreakEndsAt, clearCurrentTraining} =
-    currentTrainingSlice.actions;
+export const {
+    startTraining,
+    setCurrentExerciseIndex,
+    completeSet,
+    startBreak,
+    addBreakTime,
+    pauseBreak,
+    resumeBreak,
+    clearBreak,
+    clearCurrentTraining,
+} = currentTrainingSlice.actions;
 
 export default currentTrainingSlice.reducer;

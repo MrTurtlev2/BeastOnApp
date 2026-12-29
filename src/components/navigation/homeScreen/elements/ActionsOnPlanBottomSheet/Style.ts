@@ -3,7 +3,7 @@ import {Colors} from '../../../../../constants/Colors';
 
 export const style = StyleSheet.create({
     main: {
-        paddingHorizontal: 10,
+        paddingHorizontal: 20,
         paddingBottom: 50,
     },
     container: {

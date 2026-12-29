@@ -10,12 +10,8 @@ import CustomDrawer from './CustomDrawer';
 import RegisterScreen from './registerScreen/RegisterScreen';
 import MotivationScreen from './motivationScreen/MotivationScreen';
 import LoginScreen from './loginScreen/LoginScreen';
-import {
-    navigateToBreakFromNotification,
-    navigateToExerciseFromNotification,
-    navigationRef,
-    processPendingNotificationNavigation,
-} from './RootNavigation';
+import {navigateFromNotification, navigationRef, processPendingNotificationNavigation} from './RootNavigation';
+import {handleAddBreakTimeAction} from './breakScreen/breakTimerNotificationActions';
 import {Colors} from '../../constants/Colors';
 import AddPlanScreen from './addPlanScreen/AddPlanScreen';
 import ExerciseScreen from './exerciseScreen/ExerciseScreen';
@@ -130,25 +126,16 @@ const RootAppNavigator = () => {
 export default function AppNavigator() {
     useEffect(() => {
         const unsubscribe = notifee.onForegroundEvent(({type, detail}) => {
-            if (type === EventType.PRESS && detail.notification?.data?.destination === 'ExerciseScreen') {
-                // @ts-ignore
-                navigateToExerciseFromNotification(detail.notification.data);
+            if (type === EventType.ACTION_PRESS && detail.pressAction?.id === 'add_30s') {
+                handleAddBreakTimeAction();
             }
-            if (type === EventType.PRESS && detail.notification?.data?.destination === 'BreakScreen') {
-                // @ts-ignore
-                navigateToBreakFromNotification(detail.notification.data);
+            if (type === EventType.PRESS) {
+                navigateFromNotification(detail.notification?.data);
             }
         });
 
         notifee.getInitialNotification().then(initialNotification => {
-            if (initialNotification?.notification.data?.destination === 'ExerciseScreen') {
-                // @ts-ignore
-                navigateToExerciseFromNotification(initialNotification.notification.data);
-            }
-            if (initialNotification?.notification.data?.destination === 'BreakScreen') {
-                // @ts-ignore
-                navigateToBreakFromNotification(initialNotification.notification.data);
-            }
+            navigateFromNotification(initialNotification?.notification.data);
         });
 
         return unsubscribe;

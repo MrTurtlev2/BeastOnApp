@@ -1,31 +1,39 @@
 import {memo} from 'react';
-import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
+import {Text, TouchableOpacity, View} from 'react-native';
 
 import {styles} from './Style';
 import StripedOverlay from '../../../../../assets/images/svg/common/StripedOverlay';
+import type {IWeekDay} from '../../../../../hooks/useWeekDays';
 
-const CustomWeekPicker = ({weekDays, selectedDays, onSelectDay, occupiedDays}) => {
+interface ICustomWeekPicker {
+    weekDays: IWeekDay[];
+    selectedDays: number[];
+    onSelectDay: (day: number) => void;
+    occupiedDays?: number[];
+    plannedDays?: number[];
+}
+
+const CustomWeekPicker = ({weekDays, selectedDays, onSelectDay, occupiedDays, plannedDays}: ICustomWeekPicker) => {
     return (
         <View style={styles.container}>
-            <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{paddingHorizontal: 10}}
-                overScrollMode={'never'}>
-                {weekDays.map(item => {
-                    const isSelected = selectedDays.includes(item.dayOfWeek);
-                    const isOccupied = occupiedDays ? occupiedDays.includes(item.dayOfWeek) : false;
-                    return (
-                        <TouchableOpacity key={item.date.toISOString()} onPress={() => onSelectDay(item.dayOfWeek)} style={styles.button}>
-                            <View style={[styles.dayContainer, isSelected && styles.selectedDay]}>
-                                <Text style={styles.dateText}>{item.dateString}</Text>
-                                <Text style={styles.dayText}>{item.day}</Text>
-                                {isOccupied && <StripedOverlay />}
-                            </View>
-                        </TouchableOpacity>
-                    );
-                })}
-            </ScrollView>
+            {weekDays.map(item => {
+                const isSelected = selectedDays.includes(item.dayOfWeek);
+                const isOccupied = occupiedDays?.includes(item.dayOfWeek);
+                const isPlanned = plannedDays?.includes(item.dayOfWeek);
+                return (
+                    <TouchableOpacity
+                        key={item.dayOfWeek}
+                        onPress={() => onSelectDay(item.dayOfWeek)}
+                        accessibilityRole="button"
+                        accessibilityLabel={item.dayName}
+                        accessibilityState={{selected: isSelected}}
+                        style={[styles.day, isSelected && styles.selectedDay]}>
+                        {isOccupied && <StripedOverlay />}
+                        <Text style={styles.dayText}>{item.day}</Text>
+                        <View style={[styles.dot, isPlanned && styles.plannedDot, isPlanned && isSelected && styles.selectedDot]} />
+                    </TouchableOpacity>
+                );
+            })}
         </View>
     );
 };

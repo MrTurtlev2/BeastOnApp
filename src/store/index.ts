@@ -1,5 +1,5 @@
 import {Action, combineReducers, configureStore} from '@reduxjs/toolkit';
-import {persistReducer, persistStore} from 'redux-persist';
+import {createMigrate, persistReducer, persistStore} from 'redux-persist';
 import userReducer from './userSlice';
 import trainingPlansReducer from './trainingPlansSlice';
 import {TypedUseSelectorHook, useDispatch, useSelector} from 'react-redux';
@@ -8,8 +8,15 @@ import Reactotron from './ReactotronConfig';
 import outboxSlice from './outboxSlice';
 import currentTrainingReducer from './currentTrainingSlice';
 
+// v1: sesja treningu ma nowy kształt, więc sesja zapisana przez starszą wersję aplikacji jest odrzucana
+const migrations = {
+    1: (state: any) => ({...state, currentTraining: {session: null}}),
+};
+
 const persistConfig = {
     key: 'root',
+    version: 1,
+    migrate: createMigrate(migrations),
     storage: mmkvStorage,
     whitelist: ['user', 'trainingPlans', 'outbox', 'currentTraining'],
 };

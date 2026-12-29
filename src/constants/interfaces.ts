@@ -62,6 +62,7 @@ export interface IHomeEmptyListComponent {
     onCreatePlan: () => void;
     onAssignPlan: () => void;
     hasNoPlansAtAll: boolean;
+    isToday: boolean;
 }
 
 export interface ILottiePowerButtonRef {
@@ -83,4 +84,6 @@ export interface ICircleBtn {
     textColor?: string;
     bgColor?: string;
     size?: number;
+    textSize?: number;
+    accessibilityLabel?: string;
 }

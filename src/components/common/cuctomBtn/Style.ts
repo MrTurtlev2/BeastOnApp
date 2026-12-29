@@ -8,11 +8,12 @@ const text: TextStyle = {
     fontFamily: Fonts.regular,
 };
 const button: ViewStyle = {
-    borderRadius: 10,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    minHeight: 56,
     paddingVertical: 16,
-    marginVertical: 10,
+    marginVertical: 6,
     width: '100%',
     overflow: 'hidden',
 };
@@ -64,6 +65,11 @@ export const styles = StyleSheet.create({
         borderColor: Colors.pink,
         backgroundColor: Colors.bgGrey,
     },
+    textMain: {
+        ...button,
+        minHeight: 44,
+        paddingVertical: 10,
+    },
     primaryText: {
         ...text,
         color: Colors.white,
@@ -73,5 +79,10 @@ export const styles = StyleSheet.create({
         ...text,
         color: Colors.pink,
         fontSize: 18,
+    },
+    textOnly: {
+        ...text,
+        color: Colors.lightPink,
+        fontFamily: Fonts.bold,
     },
 });

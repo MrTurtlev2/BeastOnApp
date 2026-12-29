@@ -4,7 +4,6 @@ import BottomSheet, {BottomSheetBackgroundProps} from '@gorhom/bottom-sheet';
 import {Colors} from '../../../constants/Colors';
 import CustomBackdrop from './CustomBackdrop';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import ClawMarksSvg from '../../../assets/images/svg/common/ClawMarksSvg';
 
 interface ICustomBottomSheet {
     children: ReactNode;
@@ -12,13 +11,7 @@ interface ICustomBottomSheet {
     snapPoints?: number[] | string[];
 }
 
-const renderBackground = ({style}: BottomSheetBackgroundProps) => (
-    <View style={[style, styles.background]}>
-        <View pointerEvents="none" style={styles.clawBackground}>
-            <ClawMarksSvg size={370} />
-        </View>
-    </View>
-);
+const renderBackground = ({style}: BottomSheetBackgroundProps) => <View style={[style, styles.background]} />;
 
 const CustomBottomSheet = ({children, ref, snapPoints}: ICustomBottomSheet) => {
     const renderBackdrop = useCallback((props: any) => <CustomBackdrop animatedIndex={props.animatedIndex} />, []);
@@ -49,21 +42,15 @@ const styles = StyleSheet.create({
     },
     background: {
         backgroundColor: Colors.bgGrey,
-        borderTopLeftRadius: 16,
-        borderTopRightRadius: 16,
-        overflow: 'hidden',
-    },
-    clawBackground: {
-        position: 'absolute',
-        width: 500,
-        height: 500,
-        top: -100,
-        left: -100,
-        opacity: 0.3,
+        borderTopLeftRadius: 28,
+        borderTopRightRadius: 28,
+        borderTopWidth: 1,
+        borderColor: Colors.borderGrey,
     },
     handleIndicator: {
-        backgroundColor: '#666',
-        width: 40,
-        marginBottom: 30,
+        backgroundColor: '#55555C',
+        width: 44,
+        height: 5,
+        marginBottom: 8,
     },
 });

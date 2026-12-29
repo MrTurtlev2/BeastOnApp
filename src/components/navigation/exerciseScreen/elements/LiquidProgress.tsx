@@ -1,9 +1,9 @@
-import {useEffect} from 'react';
+import {useCallback, useEffect, useMemo} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import Svg, {Path} from 'react-native-svg';
 import {useFocusEffect, useIsFocused} from '@react-navigation/native';
 import Animated, {cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming} from 'react-native-reanimated';
-import {useCallback, useMemo} from 'react';
+import {Fonts} from '../../../../constants/Fonts';
 
 type LiquidProgressProps = {
     percent?: number;
@@ -79,9 +79,7 @@ const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
                     </Svg>
                 </Animated.View>
 
-                <Animated.View
-                    pointerEvents="none"
-                    style={[styles.waveLayer, {width: size * 2, height: size}, frontWaveStyle]}>
+                <Animated.View pointerEvents="none" style={[styles.waveLayer, {width: size * 2, height: size}, frontWaveStyle]}>
                     <Svg width={size * 2} height={size} viewBox={`0 0 ${size * 2} ${size}`}>
                         <Path d={frontWavePath} fill="#A3243D" />
                     </Svg>
@@ -132,6 +130,7 @@ const styles = StyleSheet.create({
         fontSize: 46,
         fontWeight: '200',
         letterSpacing: -2,
+        fontFamily: Fonts.Marker,
     },
 });
 

@@ -64,9 +64,9 @@ const ActionsOnPlanBottomSheet = ({onEdit, onConfirmRemove, onUnassignPlan}: Act
         <BottomSheetView style={style.main}>
             <View style={style.container}>
                 <Animated.View style={[style.page, actionsStyle, page === 0 ? style.visible : style.hidden]}>
-                    <CustomButton onPress={onEdit} text={t('edit')} type="primary" />
-                    <CustomButton onPress={onUnassignPlan} text={t('unassignPlanForToday')} type="primary" />
-                    <CustomButton onPress={onRemove} text={t('remove')} type="secondary" />
+                    <CustomButton onPress={onEdit} text={t('editPlan')} type="primary" />
+                    <CustomButton onPress={onUnassignPlan} text={t('unassignPlanForDay')} type="primary" />
+                    <CustomButton onPress={onRemove} text={t('removePlan')} type="secondary-remove" />
                 </Animated.View>
 
                 <Animated.View style={[style.page, confirmStyle, page === 1 ? style.visible : style.hidden]}>

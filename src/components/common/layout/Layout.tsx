@@ -8,14 +8,16 @@ import TopLeftMainMonkey from '../../../assets/images/png/layout/top-left-main-m
 import RightCenterMainMonkey from '../../../assets/images/png/layout/right-center-main-monkey.png';
 import TopCenterMainMonkey from '../../../assets/images/png/layout/top-center-main-monkey.png';
 import LeftBottomMainMonkey from '../../../assets/images/png/layout/bottom-left-main-monkey.png';
+import BreakMonkey from '../../../assets/images/png/layout/break-monkey.png';
 import {ReactNode, useCallback, useEffect} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {Colors} from '../../../constants/Colors';
 
 type LayoutProps = {
     children?: ReactNode;
     hasBurger?: boolean;
     hasBackArrow?: boolean;
-    bgImageType?: 'left-top' | 'right-center' | 'top-center' | 'left-bottom' | 'none';
+    bgImageType?: 'left-top' | 'right-center' | 'top-center' | 'left-bottom' | 'break' | 'none';
     customStyle?: StyleProp<any>;
     onGoBack?: () => void;
     horizontalSpace?: boolean;
@@ -42,6 +44,7 @@ export default function Layout({
             return <Image style={style.bgImageTopCenter} source={TopCenterMainMonkey} resizeMode={'stretch'} />;
         if (bgImageType === 'left-bottom')
             return <Image style={style.bgImageLeftBottom} source={LeftBottomMainMonkey} resizeMode={'stretch'} />;
+        if (bgImageType === 'break') return <Image style={style.bgImageBreak} source={BreakMonkey} resizeMode={'stretch'} />;
     };
 
     const handleBackArrow = useCallback(() => {
@@ -73,7 +76,7 @@ export default function Layout({
             {handleBgImage()}
             {hasBurger && (
                 <TouchableOpacity onPress={handleBurgerPress} style={[style.burgerBtn, {top: navigationIconPosition}]}>
-                    <BurgerSvg />
+                    <BurgerSvg width={24} height={24} viewBox="4 0 26.25 26.25" color={Colors.lightPink} />
                 </TouchableOpacity>
             )}
             {hasBackArrow && (

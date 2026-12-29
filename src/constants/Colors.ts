@@ -8,6 +8,12 @@ export const Colors = {
     darkRed: '#401619',
     lightRed: '#731A2B',
     pink: '#BF3B53',
+    lightPink: '#FF6B81',
+    cardRed: '#5A1A27',
+    borderRed: '#8E2D3F',
+    cardGrey: '#1F1F23',
+    borderGrey: '#34343A',
+    mutedText: '#B4B4BC',
     dirtyWhite: '#F2F2F2',
     white: '#FFFFFF',
 };
