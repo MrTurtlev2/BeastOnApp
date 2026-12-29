@@ -1,37 +1,32 @@
 import {useRef} from 'react';
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {FlatList, Text, View} from 'react-native';
 import {useTranslation} from 'react-i18next';
-import CustomInput from '../../../common/customInput/CustomInput';
-import CircleBtn from '../../../common/CircleBtn/CircleBtn';
-import {Colors} from '../../../../constants/Colors';
-import {Toast} from 'toastify-react-native';
-import Animated, {LinearTransition, SlideInRight, SlideOutRight} from 'react-native-reanimated';
-import {ExerciseSetUI, usePlanForm} from '../../../../context/PlanFormContext';
-import CustomButton from '../../../common/cuctomBtn/CustomButton';
-import CustomIcon from '../../../common/customIcon/CustomIcon';
-import {IconFontEnum} from '../../../../constants/interfaces';
-import {Fonts} from '../../../../constants/Fonts';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
+import Animated, {LinearTransition, SlideInRight, SlideOutRight} from 'react-native-reanimated';
+import {Toast} from 'toastify-react-native';
+import CustomInput from '../../../common/customInput/CustomInput';
+import CustomButton from '../../../common/cuctomBtn/CustomButton';
+import SetEditorRow from '../elements/SetEditorRow';
+import {ExerciseSetUI, usePlanForm} from '../../../../context/PlanFormContext';
+import {style} from '../Style';
+
+const isNumber = (value: string) => value.trim() !== '' && !Number.isNaN(Number(value));
 
 const ExerciseEditorPage = () => {
     const {t} = useTranslation();
+    const insets = useSafeAreaInsets();
     const flatListRef = useRef<FlatList>(null);
-    const {exerciseName, sets, setExerciseName, addSet, removeSet, updateSet, saveExercise, cancelExercise} = usePlanForm();
+    const {exerciseName, sets, setExerciseName, addSet, removeSet, updateSet, saveExercise} = usePlanForm();
 
     const handleAddSet = () => {
         addSet();
-        if (sets.length <= 1) return;
-        setTimeout(() => {
-            flatListRef.current?.scrollToIndex({
-                index: sets.length - 1,
-                animated: true,
-            });
-        }, 100);
+        setTimeout(() => flatListRef.current?.scrollToEnd({animated: true}), 100);
     };
 
     const handleSave = () => {
         const isExerciseNameValid = exerciseName.trim() !== '';
-        const isSetsValid = sets.every(set => set.weight !== '' && set.repetitions !== '');
+        const isSetsValid = sets.every(set => isNumber(set.weight) && isNumber(set.repetitions));
         if (!isSetsValid || !isExerciseNameValid) {
             Toast.show({
                 type: 'error',
@@ -43,114 +38,59 @@ const ExerciseEditorPage = () => {
         saveExercise();
     };
 
-    const renderSet = ({item}: {item: ExerciseSetUI}) => (
-        <Animated.View
-            entering={SlideInRight.duration(200)}
-            exiting={SlideOutRight.duration(200)}
-            layout={LinearTransition.duration(200)}
-            style={style.renderSetMain}>
-            <View style={[style.inputPillWrapper, {marginRight: 20}]}>
-                <Text style={style.inputPillText}>Ciężar (kg)</Text>
-                <CustomInput
-                    value={item.weight}
-                    onChangeText={text => updateSet(item.uiId, 'weight', text)}
-                    placeholder={'0'}
-                    keyboardType="numeric"
-                    size="small"
-                />
-            </View>
-
-            <View style={style.inputPillWrapper}>
-                <Text style={style.inputPillText}>Powtórzenia</Text>
-                <CustomInput
-                    value={item.repetitions}
-                    onChangeText={text => updateSet(item.uiId, 'repetitions', text)}
-                    placeholder={'0'}
-                    keyboardType="numeric"
-                    size="small"
-                />
-            </View>
-            <TouchableOpacity style={style.editorDeleteBtn} onPress={() => removeSet(item.uiId)}>
-                <CustomIcon name="trash-2" size={30} font={IconFontEnum.Feather} />
-            </TouchableOpacity>
+    const renderSet = ({item, index}: {item: ExerciseSetUI; index: number}) => (
+        <Animated.View entering={SlideInRight.duration(200)} exiting={SlideOutRight.duration(200)} layout={LinearTransition.duration(200)}>
+            <SetEditorRow
+                index={index + 1}
+                weight={item.weight}
+                repetitions={item.repetitions}
+                onChange={(field, value) => updateSet(item.uiId, field, value)}
+                onDelete={() => removeSet(item.uiId)}
+            />
         </Animated.View>
     );
 
-    const ListFooterComponent = () => (
-        <Animated.View layout={LinearTransition.duration(200)}>
-            <CustomButton onPress={handleAddSet} text={'Dodaj serię'} type={'secondary-add'} />
-        </Animated.View>
+    const header = (
+        <View style={style.header}>
+            <Text style={style.title}>{t('exerciseTitle')}</Text>
+            <View style={style.field}>
+                <Text style={style.label}>{t('exerciseName')}</Text>
+                <CustomInput
+                    value={exerciseName}
+                    onChangeText={setExerciseName}
+                    placeholder={t('exerciseNamePlaceholder')}
+                    containerStyle={style.nameInput}
+                />
+            </View>
+            {sets.length > 0 && (
+                <View style={style.setsHeader}>
+                    <Text style={style.setsHeaderText}>{t('weightLabel')}</Text>
+                    <Text style={style.setsHeaderText}>{t('repetitionsLabel')}</Text>
+                </View>
+            )}
+        </View>
     );
 
     return (
-        <View style={{flex: 1}}>
+        <View style={style.page}>
             <Animated.FlatList
                 ref={flatListRef}
                 data={sets}
                 keyExtractor={item => item?.uiId}
                 renderItem={renderSet}
                 itemLayoutAnimation={LinearTransition.duration(300)}
-                contentContainerStyle={style.flatListContainer}
+                contentContainerStyle={style.listContent}
+                keyboardShouldPersistTaps="handled"
                 showsVerticalScrollIndicator={false}
-                ListHeaderComponent={
-                    <CustomInput
-                        value={exerciseName}
-                        onChangeText={setExerciseName}
-                        placeholder={t('exerciseName')}
-                        containerStyle={style.headerInput}
-                    />
-                }
-                ListFooterComponent={ListFooterComponent}
+                ListHeaderComponent={header}
+                ListFooterComponent={<CustomButton onPress={handleAddSet} text={t('addSet')} type="secondary-add" />}
                 renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
             />
-            <View style={style.editorButtons}>
-                <CircleBtn onPress={cancelExercise} text="X" textColor={Colors.pink} bgColor={'#252626'} />
-                <CircleBtn onPress={handleSave} text="OK" />
+            <View style={[style.footer, {paddingBottom: insets.bottom + 18}]}>
+                <CustomButton onPress={handleSave} text={t('saveExercise')} disabled={!sets.length} />
             </View>
         </View>
     );
 };
 
 export default ExerciseEditorPage;
-
-const style = StyleSheet.create({
-    headerInput: {
-        marginBottom: 30,
-    },
-    renderSetMain: {
-        flexDirection: 'row',
-        marginBottom: 20,
-        alignItems: 'center',
-        marginRight: 15,
-        borderColor: '#5D5D5D25',
-        borderWidth: 2,
-        backgroundColor: Colors.bgGrey,
-        borderRadius: 10,
-        paddingLeft: 20,
-        paddingRight: 10,
-        paddingVertical: 10,
-    },
-    inputPillWrapper: {
-        flex: 1,
-        alignItems: 'center',
-    },
-    inputPillText: {
-        fontSize: 15,
-        color: Colors.dirtyWhite,
-        fontFamily: Fonts.light,
-    },
-    editorButtons: {
-        paddingHorizontal: 40,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        paddingBottom: 30,
-    },
-    flatListContainer: {
-        paddingHorizontal: 20,
-        paddingBottom: 20,
-    },
-    editorDeleteBtn: {
-        width: 60,
-        alignItems: 'flex-end',
-    },
-});

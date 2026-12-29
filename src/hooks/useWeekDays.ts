@@ -3,7 +3,7 @@ import {enUS, pl} from 'date-fns/locale';
 import {useMemo} from 'react';
 import {addDays, format, startOfWeek} from 'date-fns';
 
-const WEEK_DAYS = ['mondayShort', 'tuesdayShort', 'wednesdayShort', 'thursdayShort', 'fridayShort', 'saturdayShort', 'sundayShort'];
+const WEEK_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
 export function useWeekDays() {
     const {t, i18n} = useTranslation();
@@ -16,8 +16,9 @@ export function useWeekDays() {
             const date = addDays(weekStart, i);
             return {
                 date,
-                dateString: format(date, 'dd', {locale}),
-                day: t(WEEK_DAYS[i]),
+                dayName: format(date, 'EEEE', {locale}),
+                day: t(`${WEEK_DAYS[i]}Short`),
+                dayAccusative: t(`${WEEK_DAYS[i]}Accusative`),
                 dayOfWeek: i + 1,
             };
         });
@@ -27,3 +28,5 @@ export function useWeekDays() {
         weekDays,
     };
 }
+
+export type IWeekDay = ReturnType<typeof useWeekDays>['weekDays'][number];

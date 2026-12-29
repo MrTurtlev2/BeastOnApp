@@ -1,3 +1,4 @@
+import type {SlideDirection} from '../helpers/animations';
 import {KeyboardTypeOptions, StyleProp, TextInputProps, TextStyle, ViewStyle} from 'react-native';
 
 export enum IconFontEnum {
@@ -40,6 +41,7 @@ export type IExerciseSet = {
 };
 
 export type IExercise = {
+    uuid: string;
     name: string;
     sets: IExerciseSet[];
 };
@@ -62,6 +64,8 @@ export interface IHomeEmptyListComponent {
     onCreatePlan: () => void;
     onAssignPlan: () => void;
     hasNoPlansAtAll: boolean;
+    isToday: boolean;
+    slideDirection: SlideDirection;
 }
 
 export interface ILottiePowerButtonRef {
@@ -83,4 +87,6 @@ export interface ICircleBtn {
     textColor?: string;
     bgColor?: string;
     size?: number;
+    textSize?: number;
+    accessibilityLabel?: string;
 }

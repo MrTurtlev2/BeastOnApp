@@ -45,16 +45,19 @@ const LottiePowerButton = forwardRef<ILottiePowerButtonRef, ILottiePowerButton>(
 
     return (
         <View style={[styles.wrapper, style]}>
-            {/*@ts-ignore*/}
-            <LottieView
-                ref={animation}
-                style={styles.lottieView}
-                source={require('../../../assets/lottie/power-effect.json')}
-                progress={0}
-                autoPlay={false}
-                loop={false}
-                onAnimationFinish={onAnimationFinish}
-            />
+            {/* Animacja wystaje daleko poza przycisk, więc nie może przechwytywać dotyku sąsiednich elementów */}
+            <View style={styles.lottieWrapper} pointerEvents="none">
+                {/*@ts-ignore*/}
+                <LottieView
+                    ref={animation}
+                    style={styles.lottieView}
+                    source={require('../../../assets/lottie/power-effect.json')}
+                    progress={0}
+                    autoPlay={false}
+                    loop={false}
+                    onAnimationFinish={onAnimationFinish}
+                />
+            </View>
             <Pressable onPress={onButtonPress} style={styles.btn}>
                 <Animated.View style={[styles.btnBorder, {backgroundColor: animatedBackgroundColor}]}>
                     <LinearGradient colors={['#2F2F2F', '#101010']} style={styles.btnGradientOuter}>

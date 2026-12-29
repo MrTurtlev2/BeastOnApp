@@ -8,11 +8,12 @@ const text: TextStyle = {
     fontFamily: Fonts.regular,
 };
 const button: ViewStyle = {
-    borderRadius: 10,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    minHeight: 56,
     paddingVertical: 16,
-    marginVertical: 10,
+    marginVertical: 6,
     width: '100%',
     overflow: 'hidden',
 };
@@ -64,6 +65,27 @@ export const styles = StyleSheet.create({
         borderColor: Colors.pink,
         backgroundColor: Colors.bgGrey,
     },
+    googleMain: {
+        ...button,
+        flexDirection: 'row',
+        gap: 12,
+        paddingVertical: 8,
+        borderWidth: 1,
+        borderColor: Colors.borderGrey,
+        backgroundColor: Colors.cardGrey,
+    },
+    textMain: {
+        ...button,
+        minHeight: 44,
+        paddingVertical: 10,
+    },
+    disabledMain: {
+        backgroundColor: Colors.disabledRed,
+        boxShadow: [],
+    },
+    disabledText: {
+        color: Colors.lightGrey,
+    },
     primaryText: {
         ...text,
         color: Colors.white,
@@ -73,5 +95,18 @@ export const styles = StyleSheet.create({
         ...text,
         color: Colors.pink,
         fontSize: 18,
+    },
+    removeText: {
+        ...text,
+        color: Colors.lightPink,
+    },
+    googleText: {
+        ...text,
+        color: Colors.white,
+    },
+    textOnly: {
+        ...text,
+        color: Colors.lightPink,
+        fontFamily: Fonts.bold,
     },
 });

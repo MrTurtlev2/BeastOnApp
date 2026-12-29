@@ -1,9 +1,9 @@
-import {useEffect} from 'react';
+import {useCallback, useEffect, useMemo} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import Svg, {Path} from 'react-native-svg';
 import {useFocusEffect, useIsFocused} from '@react-navigation/native';
 import Animated, {cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming} from 'react-native-reanimated';
-import {useCallback, useMemo} from 'react';
+import {Fonts} from '../../../../constants/Fonts';
 
 type LiquidProgressProps = {
     percent?: number;
@@ -21,6 +21,17 @@ const createWavePath = (size: number, waveCount: number) => {
     }
 
     return `${path} v ${size} h ${-width} Z`;
+};
+
+const getDecorCircleStyle = (size: number, diameter: number, angle: number, overlap: number) => {
+    const distance = (size + diameter) / 2 - overlap;
+    const radians = (angle * Math.PI) / 180;
+    return {
+        width: diameter,
+        height: diameter,
+        left: (size - diameter) / 2 + distance * Math.cos(radians),
+        top: (size - diameter) / 2 + distance * Math.sin(radians),
+    };
 };
 
 const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
@@ -67,8 +78,7 @@ const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
 
     return (
         <View style={styles.container}>
-            <View style={[styles.decorCircle, {top: 20, left: 10, width: 30, height: 30}]} />
-            <View style={[styles.decorCircle, {bottom: 40, right: 10, width: 50, height: 50, opacity: 0.5}]} />
+            <View style={[styles.decorCircle, getDecorCircleStyle(size, 50, 40, 12), {opacity: 0.5}]} />
 
             <View style={[styles.circleWrapper, {width: size, height: size, borderRadius: size / 2}]}>
                 <Animated.View
@@ -79,9 +89,7 @@ const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
                     </Svg>
                 </Animated.View>
 
-                <Animated.View
-                    pointerEvents="none"
-                    style={[styles.waveLayer, {width: size * 2, height: size}, frontWaveStyle]}>
+                <Animated.View pointerEvents="none" style={[styles.waveLayer, {width: size * 2, height: size}, frontWaveStyle]}>
                     <Svg width={size * 2} height={size} viewBox={`0 0 ${size * 2} ${size}`}>
                         <Path d={frontWavePath} fill="#A3243D" />
                     </Svg>
@@ -91,14 +99,15 @@ const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
                     <Text style={styles.percentText}>{Math.round(normalizedPercent)}%</Text>
                 </View>
             </View>
+
+            <View style={[styles.decorCircle, styles.frontDecorCircle, getDecorCircleStyle(size, 30, 215, 9)]} />
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
-        alignItems: 'center',
-        justifyContent: 'center',
+        alignSelf: 'center',
     },
     circleWrapper: {
         backgroundColor: '#1a1a1a',
@@ -120,6 +129,10 @@ const styles = StyleSheet.create({
         backgroundColor: '#A3243D',
         borderRadius: 100,
     },
+    frontDecorCircle: {
+        elevation: 15,
+        shadowColor: 'transparent',
+    },
     textContainer: {
         position: 'absolute',
         width: '100%',
@@ -132,6 +145,7 @@ const styles = StyleSheet.create({
         fontSize: 46,
         fontWeight: '200',
         letterSpacing: -2,
+        fontFamily: Fonts.Marker,
     },
 });
 

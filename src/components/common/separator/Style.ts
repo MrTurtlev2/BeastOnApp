@@ -4,25 +4,20 @@ import {Fonts} from '../../../constants/Fonts';
 
 export const styles = StyleSheet.create({
     separatorWrapper: {
+        width: '100%',
         flexDirection: 'row',
         alignItems: 'center',
-        marginVertical: 30,
-
-        paddingHorizontal: 60,
-        marginBottom: 30,
-        marginTop: 40,
+        gap: 14,
+        marginVertical: 14,
     },
     separatorLine: {
-        height: 2,
-        width: '30%',
-        backgroundColor: Colors.placeholderColor,
+        flex: 1,
+        height: 1,
+        backgroundColor: Colors.borderGrey,
     },
     separatorText: {
-        fontFamily: `${Fonts.regular}`,
-        color: Colors.placeholderColor,
-        marginHorizontal: 20,
-        fontSize: 20,
-        marginBottom: 5,
-        lineHeight: 25,
+        fontSize: 14,
+        fontFamily: Fonts.regular,
+        color: Colors.mutedText,
     },
 });

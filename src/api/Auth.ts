@@ -34,7 +34,7 @@ export const handleRegisterAsync = async (email: string, password: string) => {
             return response?.data;
         }
     } catch (err) {
-        console.log(err.response.data);
+        console.log(err.response?.data ?? err.message);
         return null;
     }
 };
@@ -97,6 +97,16 @@ export const handleAutoLogin = async () => {
 
         store.dispatch(clearUser());
 
+        return false;
+    }
+};
+
+export const removeAccountAsync = async (): Promise<boolean> => {
+    try {
+        await api.delete('/api/user/remove-account', {timeout: 15000});
+        return true;
+    } catch (err) {
+        console.log('Usuwanie konta nieudane:', err);
         return false;
     }
 };

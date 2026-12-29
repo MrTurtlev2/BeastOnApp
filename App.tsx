@@ -1,5 +1,5 @@
 import 'react-native-get-random-values';
-import './src/language/i18n';
+import './src/store/languageSync';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {Provider} from 'react-redux';
 import * as SplashScreen from 'expo-splash-screen';
@@ -18,23 +18,10 @@ import {triggerSync} from './src/store/syncEngine';
 import NetInfo from '@react-native-community/netinfo';
 import * as TaskManager from 'expo-task-manager';
 import * as BackgroundFetch from 'expo-background-fetch';
-import notifee, {EventType} from '@notifee/react-native';
-import {navigateToBreakFromNotification, navigateToExerciseFromNotification} from './src/components/navigation/RootNavigation';
-import {handleAddBreakTimeAction} from './src/components/navigation/breakScreen/breakTimerNotificationActions';
+import notifee from '@notifee/react-native';
+import {handleNotificationEvent} from './src/components/navigation/breakScreen/breakTimerNotificationActions';
 
-notifee.onBackgroundEvent(async ({type, detail}) => {
-    if (type === EventType.ACTION_PRESS && detail.pressAction?.id === 'add_30s') {
-        await handleAddBreakTimeAction();
-    }
-    if (type === EventType.PRESS && detail.notification?.data?.destination === 'ExerciseScreen') {
-        // @ts-ignore
-        navigateToExerciseFromNotification(detail.notification.data);
-    }
-    if (type === EventType.PRESS && detail.notification?.data?.destination === 'BreakScreen') {
-        // @ts-ignore
-        navigateToBreakFromNotification(detail.notification.data);
-    }
-});
+notifee.onBackgroundEvent(handleNotificationEvent);
 
 SplashScreen.preventAutoHideAsync();
 

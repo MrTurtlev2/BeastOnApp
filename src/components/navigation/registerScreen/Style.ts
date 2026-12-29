@@ -1,35 +1,29 @@
 import {StyleSheet} from 'react-native';
+import {Colors} from '../../../constants/Colors';
 
 export const styles = StyleSheet.create({
-    header: {
-        paddingTop: 50,
-        flex: 1,
+    container: {
         alignItems: 'center',
     },
-    emailInput: {
-        marginBottom: 20,
-    },
-    passwordInput: {
-        marginBottom: 20,
-    },
-    repeatPasswordInput: {
-        marginBottom: 40,
+    title: {
+        height: 110,
     },
     validatorCard: {
-        backgroundColor: 'rgba(24, 24, 26, 0.7)',
-        borderRadius: 12,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.07)',
-        padding: 16,
-        marginBottom: 50,
         width: '100%',
+        marginTop: 7,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: Colors.borderGrey,
+        backgroundColor: Colors.inputGrey,
     },
-    clawMarkValidation: {
-        width: 120,
-        height: 120,
-        position: 'absolute',
-        bottom: 0,
-        right: 0,
-        opacity: 0.3,
+    validators: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+    },
+    powerBtn: {
+        marginTop: 44,
+        marginBottom: 34,
     },
 });

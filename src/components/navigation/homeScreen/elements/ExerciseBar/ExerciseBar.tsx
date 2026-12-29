@@ -1,43 +1,36 @@
+import {ReactNode} from 'react';
 import {style} from './Style';
-import {Text, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {Text, TouchableOpacity, View} from 'react-native';
 import {IconFontEnum, IExercise} from '../../../../../constants/interfaces';
 import CustomIcon from '../../../../common/customIcon/CustomIcon';
-import {useTranslation} from 'react-i18next';
+import {Colors} from '../../../../../constants/Colors';
+import {formatSets} from '../../../../../helpers/formatSets';
+import {usePlural} from '../../../../../hooks/usePlural';
 
-interface ExerciseBar {
+interface IExerciseBar {
     exercise: IExercise;
+    index: number;
     onPress: () => void;
-    containerStyle?: ViewStyle;
+    rightElement?: ReactNode;
 }
 
-const barIcon = [
-    {name: 'rocket', family: IconFontEnum.Entypo},
-    {name: 'rise', family: IconFontEnum.AntDesign},
-    {name: 'bell', family: IconFontEnum.Entypo},
-    {name: 'trophy', family: IconFontEnum.FontAwesome5},
-    {name: 'energy', family: IconFontEnum.SimpleLineIcons},
-    {name: 'hourglass', family: IconFontEnum.AntDesign},
-    {name: 'leaf', family: IconFontEnum.FontAwesome5},
-    {name: 'aim', family: IconFontEnum.AntDesign},
-    {name: 'compass', family: IconFontEnum.AntDesign},
-    {name: 'crown', family: IconFontEnum.FontAwesome5},
-    {name: 'headphones-alt', family: IconFontEnum.FontAwesome5},
-    {name: 'fire', family: IconFontEnum.FontAwesome5},
-    {name: 'heart', family: IconFontEnum.FontAwesome},
-];
-
-const ExerciseBar = ({exercise, onPress, containerStyle}: ExerciseBar) => {
-    const {t} = useTranslation();
-    const randomIndex = Math.floor(Math.random() * barIcon.length);
+const ExerciseBar = ({exercise, index, onPress, rightElement}: IExerciseBar) => {
+    const plural = usePlural();
+    const sets = exercise.sets ?? [];
 
     return (
-        <TouchableOpacity onPress={onPress} style={[style.main, containerStyle]}>
-            <CustomIcon name={barIcon[randomIndex].name} size={40} color={'#4A4A4A'} font={barIcon[randomIndex].family} />
+        <TouchableOpacity onPress={onPress} style={style.main}>
+            <Text style={style.index}>{index}</Text>
             <View style={style.textWrapper}>
-                <Text style={style.exerciseName}>{exercise.name ?? 'unknown'}</Text>
-                <Text style={style.exerciseAddon}>{`${exercise?.sets?.length ?? '0'} ${t('exercises')}`}</Text>
+                <Text style={style.exerciseName} numberOfLines={2}>
+                    {exercise.name}
+                </Text>
+                <Text style={style.exerciseAddon}>
+                    {plural('sets', sets.length)}
+                    {sets.length > 0 && ` · ${formatSets(sets)}`}
+                </Text>
             </View>
-            <CustomIcon name="chevron-right" size={40} color={'#4A4A4A'} font={IconFontEnum.Entypo} />
+            {rightElement ?? <CustomIcon name="chevron-right" size={24} color={Colors.mutedText} font={IconFontEnum.Feather} />}
         </TouchableOpacity>
     );
 };

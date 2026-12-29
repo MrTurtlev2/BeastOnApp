@@ -1,45 +1,44 @@
 import {StyleSheet} from 'react-native';
 import {Colors} from '../../../../../constants/Colors';
 import {Fonts} from '../../../../../constants/Fonts';
-import {simpleShadow} from '../../../../../constants/GlobalStyles';
 
 export const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
+        justifyContent: 'space-between',
+        gap: 4,
+    },
+    day: {
+        flex: 1,
+        maxWidth: 44,
+        height: 64,
+        alignItems: 'center',
         justifyContent: 'center',
-    },
-    button: {
-        alignItems: 'center',
-        margin: 10,
-    },
-    dayContainer: {
-        padding: 10,
-        borderRadius: 30,
-        minWidth: 50,
-        alignItems: 'center',
-        backgroundColor: '#333',
-        borderWidth: 4,
-        borderColor: 'transparent',
-        shadowOpacity: 0.4,
-        shadowRadius: 12,
-        shadowOffset: {
-            width: 5,
-            height: 3,
-        },
-        ...simpleShadow,
+        gap: 8,
+        borderRadius: 14,
+        borderWidth: 1,
+        borderColor: Colors.borderGrey,
+        backgroundColor: Colors.cardGrey,
         overflow: 'hidden',
     },
-    selectedDay: {
-        borderWidth: 4,
-        borderColor: `${Colors.lightRed}`,
-    },
-    dateText: {
-        fontSize: 18,
-        fontFamily: `${Fonts.bold}`,
-        color: `${Colors.lightGrey}`,
+    selectedBackground: {
+        ...StyleSheet.absoluteFill,
+        backgroundColor: Colors.pink,
     },
     dayText: {
-        fontSize: 14,
-        color: `${Colors.lightGrey}`,
+        fontSize: 15,
+        fontFamily: Fonts.bold,
+        color: Colors.dirtyWhite,
+    },
+    dot: {
+        width: 6,
+        height: 6,
+        borderRadius: 3,
+    },
+    plannedDot: {
+        backgroundColor: Colors.lightPink,
+    },
+    selectedDot: {
+        backgroundColor: Colors.white,
     },
 });

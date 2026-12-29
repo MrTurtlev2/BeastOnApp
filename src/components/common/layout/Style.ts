@@ -1,5 +1,6 @@
 import {Dimensions, ImageStyle, StyleSheet, ViewStyle} from 'react-native';
 import {Colors} from '../../../constants/Colors';
+import {Fonts} from '../../../constants/Fonts';
 
 const bgImageBase: ImageStyle = {
     opacity: 0.6,
@@ -11,6 +12,10 @@ const absoluteBtnBase: ViewStyle = {
     zIndex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: Colors.cardGrey,
 };
 export const style = StyleSheet.create({
     main: {
@@ -43,12 +48,29 @@ export const style = StyleSheet.create({
         left: 0,
         bottom: 0,
     },
+    bgImageBreak: {
+        position: 'absolute',
+        top: 80,
+        width: '100%',
+        height: 420,
+    },
     burgerBtn: {
-        ...absoluteBtnBase,
+        position: 'absolute',
+        zIndex: 1,
         right: 20,
     },
     backArrowBtn: {
         ...absoluteBtnBase,
         left: 20,
+    },
+    backLabel: {
+        position: 'absolute',
+        zIndex: 1,
+        left: 84,
+        right: 20,
+        lineHeight: 48,
+        fontSize: 16,
+        fontFamily: Fonts.regular,
+        color: Colors.mutedText,
     },
 });

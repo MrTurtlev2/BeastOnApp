@@ -7,7 +7,7 @@ import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 
 const CustomBackdrop = ({animatedIndex}) => {
     const animatedStyle = useAnimatedStyle(() => ({
-        opacity: interpolate(animatedIndex.value, [-1, 0], [0, 0.5], Extrapolation.CLAMP),
+        opacity: interpolate(animatedIndex.value, [-1, 0], [0, 0.65], Extrapolation.CLAMP),
     }));
     const {close} = useBottomSheet();
     const [pointerEvents, setPointerEvents] = useState<ViewProps['pointerEvents']>('none');
@@ -35,6 +35,6 @@ export default CustomBackdrop;
 
 const styles = StyleSheet.create({
     backdrop: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#000000',
     },
 });

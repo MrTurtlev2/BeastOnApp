@@ -1,4 +1,4 @@
-import {IExercise, ITrainingPlan} from './interfaces';
+import {ITrainingPlan} from './interfaces';
 import {NavigatorScreenParams, useNavigation as useNativeNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {DrawerNavigationProp} from '@react-navigation/drawer';
@@ -15,24 +15,8 @@ export type HomeStackParamList = {
         selectedDay: number;
         existingPlan?: ITrainingPlan;
     };
-    ExerciseScreen: {
-        exercise: IExercise;
-        completedSets?: number;
-        exercises?: IExercise[];
-        currentExerciseIndex?: number;
-        planUuid?: string | null;
-    };
-    BreakScreen: {
-        exercise: IExercise;
-        duration?: number;
-        setIndex: number;
-        totalSets: number;
-        isLastSet: boolean;
-        endsAt?: number;
-        exercises?: IExercise[];
-        currentExerciseIndex?: number;
-        planUuid?: string | null;
-    };
+    ExerciseScreen: undefined;
+    BreakScreen: undefined;
 };
 
 export type MainDrawerParamList = {

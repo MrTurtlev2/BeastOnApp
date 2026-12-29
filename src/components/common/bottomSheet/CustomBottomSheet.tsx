@@ -1,10 +1,11 @@
 import {ReactNode, useCallback} from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
+import {LinearGradient} from 'expo-linear-gradient';
 import BottomSheet, {BottomSheetBackgroundProps} from '@gorhom/bottom-sheet';
 import {Colors} from '../../../constants/Colors';
 import CustomBackdrop from './CustomBackdrop';
+import MainMonkey from '../../../assets/images/png/layout/top-center-main-monkey.png';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import ClawMarksSvg from '../../../assets/images/svg/common/ClawMarksSvg';
 
 interface ICustomBottomSheet {
     children: ReactNode;
@@ -14,9 +15,14 @@ interface ICustomBottomSheet {
 
 const renderBackground = ({style}: BottomSheetBackgroundProps) => (
     <View style={[style, styles.background]}>
-        <View pointerEvents="none" style={styles.clawBackground}>
-            <ClawMarksSvg size={370} />
-        </View>
+        <Image source={MainMonkey} style={styles.monkey} />
+        <LinearGradient
+            colors={[Colors.bgGrey, `${Colors.bgGrey}00`]}
+            locations={[0.2, 0.75]}
+            start={{x: 0, y: 0}}
+            end={{x: 1, y: 0}}
+            style={StyleSheet.absoluteFill}
+        />
     </View>
 );
 
@@ -49,21 +55,22 @@ const styles = StyleSheet.create({
     },
     background: {
         backgroundColor: Colors.bgGrey,
-        borderTopLeftRadius: 16,
-        borderTopRightRadius: 16,
+        borderTopLeftRadius: 28,
+        borderTopRightRadius: 28,
         overflow: 'hidden',
     },
-    clawBackground: {
+    monkey: {
         position: 'absolute',
-        width: 500,
-        height: 500,
-        top: -100,
-        left: -100,
-        opacity: 0.3,
+        top: -14,
+        right: -110,
+        width: 420,
+        height: 635,
+        opacity: 0.7,
     },
     handleIndicator: {
-        backgroundColor: '#666',
-        width: 40,
-        marginBottom: 30,
+        backgroundColor: '#55555C',
+        width: 44,
+        height: 5,
+        marginBottom: 8,
     },
 });

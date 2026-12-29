@@ -1,6 +1,9 @@
 import {useTranslation} from 'react-i18next';
 import Layout from '../../common/layout/Layout';
-import {Pressable, ScrollView, Text, View} from 'react-native';
+import {Pressable, Text, View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import LayoutScroll from '../../common/layoutScroll/LayoutScroll';
+import CustomButton from '../../common/cuctomBtn/CustomButton';
 import CustomInput from '../../common/customInput/CustomInput';
 import {configureGoogleSignIn, handleGoogleLogin, handleLoginAsync} from '../../../api/Auth';
 import {setUser} from '../../../store/userSlice';
@@ -11,9 +14,6 @@ import LottiePowerButton from '../../common/lottiePowerButton/LottiePowerButton'
 import ClawTitle from '../../common/clawTitle/ClawTitle';
 import {IUserLoginState} from '../../../interfaces/userInterface';
 import Separator from '../../common/separator/Separator';
-import CircleBtn from '../../common/CircleBtn/CircleBtn';
-import GoogleSvg from '../../../assets/images/svg/buttons/GoogleSvg';
-import {Colors} from '../../../constants/Colors';
 import {useAppNavigation} from '../../../constants/NavigationInterface';
 import {style} from './Style';
 import {fetchTrainingPlans} from '../../../api/TrainingShedule';
@@ -21,6 +21,7 @@ import {Toast} from 'toastify-react-native';
 
 export default function LoginScreen() {
     const {t} = useTranslation();
+    const insets = useSafeAreaInsets();
     const navigation = useAppNavigation<'Login'>();
     const dispatch = useAppDispatch();
     const [userLogin, setUserLogin] = useState<string>('');
@@ -67,48 +68,43 @@ export default function LoginScreen() {
     }, []);
 
     return (
-        <Layout hasBurger={false} bgImageType={'left-bottom'} horizontalSpace>
-            <ScrollView contentContainerStyle={style.container} showsVerticalScrollIndicator={false}>
-                <ClawTitle text={'BeastMode'} type={'heading'} style={{height: 200}} />
-                <CustomInput
-                    value={userLogin}
-                    onChangeText={setUserLogin}
-                    placeholder={t('email')}
-                    iconName={'email'}
-                    iconFont={IconFontEnum.MaterialIcons}
-                    containerStyle={style.loginInput}
-                    textContentType="username"
-                    autoComplete="username"
-                    keyboardType="email-address"
-                    importantForAutofill={'yes'}
-                />
-                <CustomInput
-                    value={userPassword}
-                    onChangeText={setUserPassword}
-                    placeholder={t('password')}
-                    iconName={'lock'}
-                    iconFont={IconFontEnum.MaterialIcons}
-                    containerStyle={style.passwordInput}
-                    textContentType="password"
-                    autoComplete="password"
-                    secureTextEntry
-                    importantForAutofill={'yes'}
-                />
-                <LottiePowerButton onPress={onLogin} ref={powerBtnRef} isLoading={isLoginLoading} />
-                <Separator text={t('loginBy')} />
-                <CircleBtn onPress={onGoogleLogin} icon={<GoogleSvg />} size={80} bgColor={Colors.overlay} isLoading={isGoogleLoading} />
-
-                <Pressable onPress={() => navigation.navigate('Register')} style={style.registerBtn}>
-                    <Text style={{color: Colors.pink}}>{t('register')}</Text>
-                    <View
-                        style={{
-                            backgroundColor: Colors.pink,
-                            height: 1,
-                            width: '100%',
-                        }}
+        <Layout bgImageType={'left-bottom'}>
+            <LayoutScroll type={'keyboard-aware'}>
+                <View style={[style.container, {paddingTop: insets.top + 40}]}>
+                    <ClawTitle text={'BeastMode'} type={'heading'} style={style.title} />
+                    <CustomInput
+                        value={userLogin}
+                        onChangeText={setUserLogin}
+                        placeholder={t('email')}
+                        iconName={'mail'}
+                        iconFont={IconFontEnum.Feather}
+                        textContentType="username"
+                        autoComplete="username"
+                        keyboardType="email-address"
+                        importantForAutofill={'yes'}
                     />
-                </Pressable>
-            </ScrollView>
+                    <CustomInput
+                        value={userPassword}
+                        onChangeText={setUserPassword}
+                        placeholder={t('password')}
+                        iconName={'lock'}
+                        iconFont={IconFontEnum.Feather}
+                        textContentType="password"
+                        autoComplete="password"
+                        secureTextEntry
+                        importantForAutofill={'yes'}
+                    />
+                    <LottiePowerButton onPress={onLogin} ref={powerBtnRef} isLoading={isLoginLoading} style={style.powerBtn} />
+                    <Separator text={t('or')} />
+                    <CustomButton onPress={onGoogleLogin} text={t('continueWithGoogle')} type="google" isLoading={isGoogleLoading} />
+                    <View style={style.spacer} />
+                    <Pressable onPress={() => navigation.navigate('Register')} accessibilityRole="button" style={style.registerBtn}>
+                        <Text style={style.registerText}>
+                            {t('noAccount')} <Text style={style.registerLink}>{t('register')}</Text>
+                        </Text>
+                    </Pressable>
+                </View>
+            </LayoutScroll>
         </Layout>
     );
 }

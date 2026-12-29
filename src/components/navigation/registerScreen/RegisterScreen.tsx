@@ -4,31 +4,31 @@ import {useEffect, useRef, useState} from 'react';
 import {IconFontEnum, ILottiePowerButtonRef} from '../../../constants/interfaces';
 import {IUserLoginState} from '../../../interfaces/userInterface';
 import {setUser} from '../../../store/userSlice';
-import {loadTrainingPlans} from '../../../store/trainingPlansSlice';
+import {fetchTrainingPlans} from '../../../api/TrainingShedule';
 import {configureGoogleSignIn, handleGoogleLogin, handleRegisterAsync} from '../../../api/Auth';
 import Layout from '../../common/layout/Layout';
-import {Image, View} from 'react-native';
+import {View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import CustomInput from '../../common/customInput/CustomInput';
 import LottiePowerButton from '../../common/lottiePowerButton/LottiePowerButton';
+import CustomButton from '../../common/cuctomBtn/CustomButton';
 import Separator from '../../common/separator/Separator';
-import GoogleSvg from '../../../assets/images/svg/buttons/GoogleSvg';
-import CircleBtn from '../../common/CircleBtn/CircleBtn';
-import {Colors} from '../../../constants/Colors';
 import {styles} from './Style';
 import ClawTitle from '../../common/clawTitle/ClawTitle';
 import {useRegistrationForm} from './hooks/useRegistrationForm';
 import RegisterFormValidator from './components/RegisterFormValidator';
 import LayoutScroll from '../../common/layoutScroll/LayoutScroll';
 import EnergyBlocks from './components/elements/EnergyBlock';
-import ClawMarksBg from '../../../assets/images/png/common/claw-marks-bg.png';
 import {Toast} from 'toastify-react-native';
 
 const RegisterScreen = () => {
     const {t} = useTranslation();
+    const insets = useSafeAreaInsets();
     const dispatch = useAppDispatch();
     const [userEmail, setUserEmail] = useState<string>('');
     const [userPassword, setUserPassword] = useState<string>('');
     const [userRepeatedPassword, setUserRepeatedPassword] = useState<string>('');
+    const [isGoogleLoading, setGoogleLoading] = useState<boolean>(false);
     const powerBtnRef = useRef<ILottiePowerButtonRef>(null);
 
     const formValidator = useRegistrationForm(userEmail, userPassword, userRepeatedPassword);
@@ -42,7 +42,7 @@ const RegisterScreen = () => {
     ];
     const setUserData = (res: IUserLoginState) => {
         dispatch(setUser(res));
-        dispatch(loadTrainingPlans());
+        dispatch(fetchTrainingPlans());
     };
 
     const onRegister = async () => {
@@ -50,7 +50,7 @@ const RegisterScreen = () => {
         if (!isFormValid) {
             Toast.show({
                 type: 'info',
-                text1: 'Błędne dane formularza',
+                text1: t('invalidForm'),
             });
             powerBtnRef.current.resetAnimation();
             return;
@@ -65,7 +65,10 @@ const RegisterScreen = () => {
     };
 
     const onGoogleLogin = async () => {
+        if (isGoogleLoading) return;
+        setGoogleLoading(true);
         handleGoogleLogin().then(res => {
+            setGoogleLoading(false);
             if (!res) return;
             setUserData(res);
         });
@@ -79,15 +82,14 @@ const RegisterScreen = () => {
     return (
         <Layout hasBackArrow={true} bgImageType={'left-bottom'}>
             <LayoutScroll type={'keyboard-aware'}>
-                <View style={styles.header}>
-                    <ClawTitle text={'BeastMode'} type={'heading'} style={{height: 200}} />
+                <View style={[styles.container, {paddingTop: insets.top + 56}]}>
+                    <ClawTitle text={'BeastMode'} type={'heading'} style={styles.title} />
                     <CustomInput
                         value={userEmail}
                         onChangeText={setUserEmail}
                         placeholder={t('email')}
-                        iconName={'email'}
-                        iconFont={IconFontEnum.MaterialIcons}
-                        containerStyle={styles.emailInput}
+                        iconName={'mail'}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="username"
                         autoComplete="username"
                         keyboardType="email-address"
@@ -98,8 +100,7 @@ const RegisterScreen = () => {
                         onChangeText={setUserPassword}
                         placeholder={t('password')}
                         iconName={'lock'}
-                        iconFont={IconFontEnum.MaterialIcons}
-                        containerStyle={styles.passwordInput}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="password"
                         autoComplete="password"
                         secureTextEntry
@@ -110,8 +111,7 @@ const RegisterScreen = () => {
                         onChangeText={setUserRepeatedPassword}
                         placeholder={t('repeatPassword')}
                         iconName={'lock'}
-                        iconFont={IconFontEnum.MaterialIcons}
-                        containerStyle={styles.repeatPasswordInput}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="password"
                         autoComplete="password"
                         secureTextEntry
@@ -120,15 +120,16 @@ const RegisterScreen = () => {
 
                     <View style={styles.validatorCard}>
                         <EnergyBlocks total={validationItems.length} activeCount={activeCount} />
-                        {validationItems.map(item => (
-                            <RegisterFormValidator key={item.key} isValid={item.isValid} text={item.text} />
-                        ))}
-                        <Image source={ClawMarksBg} style={styles.clawMarkValidation} />
+                        <View style={styles.validators}>
+                            {validationItems.map(item => (
+                                <RegisterFormValidator key={item.key} isValid={item.isValid} text={item.text} />
+                            ))}
+                        </View>
                     </View>
 
-                    <LottiePowerButton onPress={onRegister} ref={powerBtnRef} />
-                    <Separator text={t('registerBy')} />
-                    <CircleBtn onPress={onGoogleLogin} icon={<GoogleSvg />} size={80} bgColor={Colors.overlay} />
+                    <LottiePowerButton onPress={onRegister} ref={powerBtnRef} style={styles.powerBtn} />
+                    <Separator text={t('or')} />
+                    <CustomButton onPress={onGoogleLogin} text={t('continueWithGoogle')} type="google" isLoading={isGoogleLoading} />
                 </View>
             </LayoutScroll>
         </Layout>

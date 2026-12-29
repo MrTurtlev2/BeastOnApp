@@ -2,7 +2,8 @@ import {useState} from 'react';
 import {Text, View} from 'react-native';
 import Animated, {Easing, interpolate, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming} from 'react-native-reanimated';
 import {useTranslation} from 'react-i18next';
-import {BottomSheetView, useBottomSheet} from '@gorhom/bottom-sheet';
+import {useBottomSheet} from '@gorhom/bottom-sheet';
+import BottomSheetContent from '../../../../common/bottomSheet/BottomSheetContent';
 import CustomButton from '../../../../common/cuctomBtn/CustomButton';
 import {scheduleOnRN} from 'react-native-worklets';
 import {style} from './Style';
@@ -61,12 +62,12 @@ const ActionsOnPlanBottomSheet = ({onEdit, onConfirmRemove, onUnassignPlan}: Act
     }));
 
     return (
-        <BottomSheetView style={style.main}>
+        <BottomSheetContent>
             <View style={style.container}>
                 <Animated.View style={[style.page, actionsStyle, page === 0 ? style.visible : style.hidden]}>
-                    <CustomButton onPress={onEdit} text={t('edit')} type="primary" />
-                    <CustomButton onPress={onUnassignPlan} text={t('unassignPlanForToday')} type="primary" />
-                    <CustomButton onPress={onRemove} text={t('remove')} type="secondary" />
+                    <CustomButton onPress={onEdit} text={t('editPlan')} type="primary" />
+                    <CustomButton onPress={onUnassignPlan} text={t('unassignPlanForDay')} type="primary" />
+                    <CustomButton onPress={onRemove} text={t('removePlan')} type="secondary-remove" />
                 </Animated.View>
 
                 <Animated.View style={[style.page, confirmStyle, page === 1 ? style.visible : style.hidden]}>
@@ -74,7 +75,7 @@ const ActionsOnPlanBottomSheet = ({onEdit, onConfirmRemove, onUnassignPlan}: Act
                     <CustomButton onPress={onConfirmRemove} text={t('confirmRemove')} type="primary" />
                 </Animated.View>
             </View>
-        </BottomSheetView>
+        </BottomSheetContent>
     );
 };
 

@@ -22,6 +22,7 @@ const LayoutScroll = (props: ILayoutScroll) => {
             <KeyboardAwareScrollView
                 style={style.main}
                 bottomOffset={300}
+                keyboardShouldPersistTaps="handled"
                 contentContainerStyle={style.contentContainerStyle}
                 showsVerticalScrollIndicator={false}
                 disableScrollOnKeyboardHide={disableScrollOnKeyboardHide}>
@@ -49,6 +50,7 @@ const style = StyleSheet.create({
         flex: 1,
     },
     contentContainerStyle: {
+        flexGrow: 1,
         paddingHorizontal: 20,
         paddingBottom: 50,
     },

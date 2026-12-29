@@ -3,11 +3,24 @@ import {style} from './Style';
 import {Colors} from '../../../constants/Colors';
 import {ICircleBtn} from '../../../constants/interfaces';
 
-export default function CircleBtn({icon, customStyle, onPress, text, isLoading = false, textColor, bgColor, size = 100}: ICircleBtn) {
+export default function CircleBtn({
+    icon,
+    customStyle,
+    onPress,
+    text,
+    isLoading = false,
+    textColor,
+    bgColor,
+    size = 100,
+    textSize,
+    accessibilityLabel,
+}: ICircleBtn) {
     return (
         <View style={[style.btnShadow, {width: size, height: size, borderRadius: size / 2}, customStyle]}>
             <TouchableOpacity
                 disabled={!onPress}
+                accessibilityRole="button"
+                accessibilityLabel={accessibilityLabel}
                 activeOpacity={onPress ? 0.2 : 1}
                 onPress={onPress}
                 style={[
@@ -20,7 +33,9 @@ export default function CircleBtn({icon, customStyle, onPress, text, isLoading =
                     bgColor && {backgroundColor: bgColor},
                 ]}>
                 {!isLoading && icon}
-                {text && !isLoading && <Text style={[style.text, textColor && {color: textColor}]}>{text}</Text>}
+                {text && !isLoading && (
+                    <Text style={[style.text, textColor && {color: textColor}, textSize && {fontSize: textSize}]}>{text}</Text>
+                )}
                 {isLoading && <ActivityIndicator size={'large'} color={Colors.pink} />}
             </TouchableOpacity>
         </View>
