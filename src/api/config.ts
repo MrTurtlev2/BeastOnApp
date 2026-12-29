@@ -1,5 +1,4 @@
 import axios, {AxiosError, InternalAxiosRequestConfig} from 'axios';
-import {navigationRef} from '../components/navigation/RootNavigation';
 import {Toast} from 'toastify-react-native';
 import * as SecureStore from 'expo-secure-store';
 import {clearUser, setAccessToken} from '../store/userSlice';
@@ -112,7 +111,6 @@ api.interceptors.response.use(
                     text1: (data as any).message,
                 });
             }
-
         }
 
         return Promise.reject(error);

@@ -26,6 +26,7 @@
     },
     "plugins": [
       "./plugins/androidAutofillColor",
+      "./plugins/androidApkName",
       [
         "expo-splash-screen",
         {

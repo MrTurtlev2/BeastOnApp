@@ -180,3 +180,11 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+android.applicationVariants.all { variant ->
+    if (variant.buildType.name == 'release') {
+        variant.outputs.all {
+            outputFileName = "beast-mode-${variant.versionName}-release.apk"
+        }
+    }
+}
