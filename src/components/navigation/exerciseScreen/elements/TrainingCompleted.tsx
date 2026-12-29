@@ -35,8 +35,9 @@ const TrainingCompleted = ({session}: {session: CurrentTrainingSession}) => {
 
     return (
         <ScrollView
-            contentContainerStyle={[style.content, {paddingTop: insets.top + 180, paddingBottom: insets.bottom + 18}]}
+            contentContainerStyle={[style.content, {paddingTop: insets.top + 80, paddingBottom: insets.bottom + 18}]}
             showsVerticalScrollIndicator={false}>
+            <View style={style.spacer} />
             <LiquidProgress percent={100} size={200} />
             <View>
                 <Text style={[style.title, style.centeredTitle]}>{t('trainingDone')}</Text>
@@ -52,8 +53,7 @@ const TrainingCompleted = ({session}: {session: CurrentTrainingSession}) => {
                     {label: t('totalKg'), value: getTotalWeight(sets)},
                 ]}
             />
-            <View style={style.spacer} />
-            <CustomButton onPress={() => navigation.popToTop()} text={t('backToHome')} />
+            <CustomButton onPress={() => navigation.popToTop()} text={t('backToHome')} style={style.bottomBtn} />
         </ScrollView>
     );
 };

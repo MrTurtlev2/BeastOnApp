@@ -23,6 +23,17 @@ const createWavePath = (size: number, waveCount: number) => {
     return `${path} v ${size} h ${-width} Z`;
 };
 
+const getDecorCircleStyle = (size: number, diameter: number, angle: number, overlap: number) => {
+    const distance = (size + diameter) / 2 - overlap;
+    const radians = (angle * Math.PI) / 180;
+    return {
+        width: diameter,
+        height: diameter,
+        left: (size - diameter) / 2 + distance * Math.cos(radians),
+        top: (size - diameter) / 2 + distance * Math.sin(radians),
+    };
+};
+
 const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
     const isFocused = useIsFocused();
     const frontWaveX = useSharedValue(0);
@@ -67,8 +78,7 @@ const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
 
     return (
         <View style={styles.container}>
-            <View style={[styles.decorCircle, {top: 20, left: 10, width: 30, height: 30}]} />
-            <View style={[styles.decorCircle, {bottom: 40, right: 10, width: 50, height: 50, opacity: 0.5}]} />
+            <View style={[styles.decorCircle, getDecorCircleStyle(size, 50, 40, 12), {opacity: 0.5}]} />
 
             <View style={[styles.circleWrapper, {width: size, height: size, borderRadius: size / 2}]}>
                 <Animated.View
@@ -89,14 +99,15 @@ const LiquidProgress = ({percent = 40, size = 250}: LiquidProgressProps) => {
                     <Text style={styles.percentText}>{Math.round(normalizedPercent)}%</Text>
                 </View>
             </View>
+
+            <View style={[styles.decorCircle, styles.frontDecorCircle, getDecorCircleStyle(size, 30, 215, 9)]} />
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
-        alignItems: 'center',
-        justifyContent: 'center',
+        alignSelf: 'center',
     },
     circleWrapper: {
         backgroundColor: '#1a1a1a',
@@ -117,6 +128,10 @@ const styles = StyleSheet.create({
         position: 'absolute',
         backgroundColor: '#A3243D',
         borderRadius: 100,
+    },
+    frontDecorCircle: {
+        elevation: 15,
+        shadowColor: 'transparent',
     },
     textContainer: {
         position: 'absolute',

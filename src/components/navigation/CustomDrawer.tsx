@@ -6,6 +6,7 @@ import {IconFontEnum} from '../../constants/interfaces';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Fonts} from '../../constants/Fonts';
 import {Colors} from '../../constants/Colors';
+import {APP_VERSION} from '../../constants/version';
 import * as SecureStore from 'expo-secure-store';
 import {useAppDispatch} from '../../store';
 import {useTranslation} from 'react-i18next';
@@ -58,6 +59,7 @@ export default function CustomDrawer(props: DrawerContentComponentProps) {
                     );
                 })}
             </View>
+            <Text style={[styles.version, {bottom: insets.bottom + 40}]}>v{APP_VERSION}</Text>
         </View>
     );
 }
@@ -94,5 +96,12 @@ const styles = StyleSheet.create({
     activeItemText: {
         fontFamily: Fonts.bold,
         color: Colors.lightPink,
+    },
+    version: {
+        position: 'absolute',
+        right: 0,
+        fontSize: 13,
+        fontFamily: Fonts.regular,
+        color: Colors.lightGrey,
     },
 });

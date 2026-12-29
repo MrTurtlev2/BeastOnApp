@@ -8,6 +8,9 @@ export const style = StyleSheet.create({
         paddingHorizontal: 20,
         gap: 16,
     },
+    bottomBtn: {
+        marginTop: 18,
+    },
     spacer: {
         flex: 1,
     },

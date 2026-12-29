@@ -29,8 +29,9 @@ const ExerciseCompleted = ({session}: {session: CurrentTrainingSession}) => {
 
     return (
         <ScrollView
-            contentContainerStyle={[style.content, {paddingTop: insets.top + 150, paddingBottom: insets.bottom + 18}]}
+            contentContainerStyle={[style.content, {paddingTop: insets.top + 80, paddingBottom: insets.bottom + 18}]}
             showsVerticalScrollIndicator={false}>
+            <View style={style.spacer} />
             <LiquidProgress percent={(doneCount / exercises.length) * 100} size={200} />
             <View>
                 <Text style={[style.title, style.centeredTitle]}>{t('exerciseDone')}</Text>
@@ -45,12 +46,12 @@ const ExerciseCompleted = ({session}: {session: CurrentTrainingSession}) => {
                     {label: t('totalKg'), value: getTotalWeight(sets)},
                 ]}
             />
-            <View style={style.spacer} />
             {currentBreak && <BreakTimerCard nextExerciseName={exercises[nextExerciseIndex].name} />}
             <CustomButton
                 onPress={() => dispatch(setCurrentExerciseIndex(nextExerciseIndex))}
                 text={t('nextExercise')}
                 type="special-claw"
+                style={style.bottomBtn}
             />
         </ScrollView>
     );
