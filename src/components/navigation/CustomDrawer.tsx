@@ -35,10 +35,10 @@ export default function CustomDrawer(props: DrawerContentComponentProps) {
                 <TouchableOpacity onPress={() => navigation.navigate('Home')}>
                     <Text style={styles.itemText}>{t('Home')}</Text>
                 </TouchableOpacity>
-                <View style={styles.separator} />
-                <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
-                    <Text style={styles.itemText}>{t('settings')}</Text>
-                </TouchableOpacity>
+                {/*<View style={styles.separator} />*/}
+                {/*<TouchableOpacity onPress={() => navigation.navigate('Settings')}>*/}
+                {/*    <Text style={styles.itemText}>{t('settings')}</Text>*/}
+                {/*</TouchableOpacity>*/}
                 <View style={styles.separator} />
                 <TouchableOpacity onPress={() => navigation.navigate('Account')}>
                     <Text style={styles.itemText}>{t('myAccount')}</Text>

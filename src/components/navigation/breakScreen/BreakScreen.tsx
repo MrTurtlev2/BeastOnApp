@@ -25,7 +25,7 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 type BreakScreenProps = {
     route: {
-        params?: {
+        params: {
             duration?: number;
             exercise: IExercise;
             setIndex: number;
@@ -34,6 +34,7 @@ type BreakScreenProps = {
             endsAt?: number;
             exercises?: IExercise[];
             currentExerciseIndex?: number;
+            planUuid?: string | null;
         };
     };
 };
@@ -50,28 +51,44 @@ notifee.registerForegroundService(notification => {
 });
 
 const BreakScreen = ({route}: BreakScreenProps) => {
-    const remainingFromRoute = route.params?.endsAt ? Math.ceil((route.params.endsAt - Date.now()) / 1000) : undefined;
-    const initialDuration = Math.max(0, remainingFromRoute ?? route.params?.duration ?? BREAK_DURATION);
+    const {
+        duration,
+        exercise,
+        setIndex,
+        totalSets,
+        isLastSet: routeIsLastSet,
+        endsAt,
+        exercises: routeExercises,
+        currentExerciseIndex: routeExerciseIndex = 0,
+        planUuid: routePlanUuid = null,
+    } = route.params;
+    const remainingFromRoute = endsAt ? Math.ceil((endsAt - Date.now()) / 1000) : undefined;
+    const initialDuration = Math.max(0, remainingFromRoute ?? duration ?? BREAK_DURATION);
     const [secondsLeft, setSecondsLeft] = useState(initialDuration);
     const {t} = useTranslation();
-    const endsAtRef = useRef(route.params?.endsAt ?? Date.now() + initialDuration * 1000);
+    const endsAtRef = useRef(endsAt ?? Date.now() + initialDuration * 1000);
     const totalDurationRef = useRef(initialDuration);
     const timerStartedAtRef = useRef(Date.now());
     const progress = useSharedValue(0);
     const animatedProps = useAnimatedProps(() => ({
         strokeDashoffset: CIRCUMFERENCE * (1 - progress.value),
     }));
-    const exercise = route.params?.exercise;
     const navigation = useAppNavigation<'BreakScreen'>();
     const dispatch = useAppDispatch();
     const trainingSession = useAppSelector(state => state.currentTraining.session);
-    const exercises = trainingSession?.exercises ?? route.params?.exercises ?? [exercise];
-    const currentExerciseIndex = trainingSession?.currentExerciseIndex ?? route.params?.currentExerciseIndex ?? 0;
-    const planUuid = trainingSession?.planUuid ?? route.params?.planUuid ?? null;
-    const isLastSet = route.params?.isLastSet ?? false;
+    const exercises = trainingSession?.exercises ?? routeExercises ?? [exercise];
+    const currentExerciseIndex = trainingSession?.currentExerciseIndex ?? routeExerciseIndex;
+    const planUuid = trainingSession?.planUuid ?? routePlanUuid;
+    const isLastSet = routeIsLastSet;
+
+    const getNextActionBtnText = () => {
+        if (currentExerciseIndex === exercises.length - 1) return 'Kolejne ćwiczenie';
+        if (isLastSet) return 'Kolejna seria';
+        return t('exerciseCompleteTitle');
+    };
 
     const continueWorkout = () => {
-        const nextCompletedSets = (route.params?.setIndex ?? 0) + 1;
+        const nextCompletedSets = setIndex + 1;
         dispatch(setCompletedSets(nextCompletedSets));
         navigation.popToTop();
         navigation.navigate('ExerciseScreen', {
@@ -93,7 +110,7 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                 destination: 'ExerciseScreen',
                 exercise: JSON.stringify(exercise),
                 navigationRequestId: Date.now().toString(),
-                completedSets: (route.params?.setIndex ?? 0) + 1,
+                completedSets: setIndex + 1,
                 currentExerciseIndex: String(currentExerciseIndex),
                 planUuid: planUuid ?? '',
             },
@@ -123,10 +140,10 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                     exercise: JSON.stringify(exercise),
                     duration: remaining,
                     endsAt: endsAtRef.current,
-                    setIndex: route.params?.setIndex ?? 0,
-                    totalSets: route.params?.totalSets ?? 1,
+                    setIndex,
+                    totalSets,
                     isLastSet: isLastSet ? 'true' : 'false',
-                    navigationRequestId: `break-${route.params?.setIndex ?? 0}-${endsAtRef.current}`,
+                    navigationRequestId: `break-${setIndex}-${endsAtRef.current}`,
                     currentExerciseIndex: String(currentExerciseIndex),
                     planUuid: planUuid ?? '',
                 },
@@ -201,9 +218,9 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                 visibility: AndroidVisibility.PUBLIC,
             });
 
-            endsAtRef.current = route.params?.endsAt ?? Date.now() + initialDuration * 1000;
+            endsAtRef.current = endsAt ?? Date.now() + initialDuration * 1000;
             dispatch(setBreakEndsAt(endsAtRef.current));
-            totalDurationRef.current = Math.max(initialDuration, route.params?.duration ?? initialDuration);
+            totalDurationRef.current = Math.max(initialDuration, duration ?? initialDuration);
             timerStartedAtRef.current = endsAtRef.current - totalDurationRef.current * 1000;
 
             if (initialDuration === 0) {
@@ -291,7 +308,7 @@ const BreakScreen = ({route}: BreakScreenProps) => {
                     {secondsLeft === 0 && (
                         <CustomButton
                             onPress={continueWorkout}
-                            text={isLastSet ? t('exerciseCompleteTitle') : 'Kolejne ćwiczenie'}
+                            text={getNextActionBtnText()}
                             style={{
                                 position: 'absolute',
                                 top: 660,

@@ -72,7 +72,7 @@ export default function App() {
         [Fonts.light]: require('./src/assets/fonts/Lato-Light.ttf'),
         [Fonts.regular]: require('./src/assets/fonts/Lato-Regular.ttf'),
         [Fonts.bold]: require('./src/assets/fonts/Lato-Bold.ttf'),
-        [Fonts.Marker]: require('./src/assets/fonts/PermanentMarker-Regular.ttf'),
+        [Fonts.Marker]: require('./src/assets/fonts/PermanentMarkerPL-Regular.ttf'),
     });
 
     useEffect(() => {
