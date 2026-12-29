@@ -30,8 +30,7 @@
   "break": "przerwa",
   "startBreak": "rozpocznij przerwę",
   "doExercise": "ćwicz",
-  "loginBy": "zaloguj się przez",
-  "register": "zarejestruj się",
+  "register": "Zarejestruj się",
   "userName": "nazwa użytkownika",
   "repeatPassword": "Powtórz hasło",
   "emailValid": "poprawny e-mail",
@@ -147,5 +146,7 @@
   "saveExercise": "zapisz ćwiczenie",
   "invalidForm": "Błędne dane formularza",
   "breakChannel": "Przerwa (cicha)",
-  "breakEndChannel": "Koniec przerwy"
+  "breakEndChannel": "Koniec przerwy",
+  "noAccount": "Nie masz konta?",
+  "continueWithGoogle": "Kontynuuj z Google"
 }

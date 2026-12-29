@@ -81,8 +81,7 @@
   "email": "E-mail",
   "password": "Password",
   "repeatPassword": "Repeat password",
-  "loginBy": "log in with",
-  "register": "sign up",
+  "register": "Sign up",
   "emailValid": "valid e-mail",
   "passwordMinLen": "min. 8 characters",
   "passwordHasNumber": "digit",
@@ -143,5 +142,7 @@
   "createFirstTrainingPlan": "Create your first workout plan and reach your goals",
   "invalidForm": "Invalid form data",
   "breakChannel": "Rest (silent)",
-  "breakEndChannel": "End of rest"
+  "breakEndChannel": "End of rest",
+  "noAccount": "Don't have an account?",
+  "continueWithGoogle": "Continue with Google"
 }

@@ -18,7 +18,7 @@ import {Colors} from '../../../../constants/Colors';
 const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
     const {trainingPlans} = useAppSelector(state => state?.trainingPlans);
     const {t} = useTranslation();
-    const {planName, setPlanName, exercises, goToEditor, onSavePlan, daysOfWeek, setDaysOfWeek, initialPlanUuid, removeExerciseByIndex} =
+    const {planName, setPlanName, exercises, goToEditor, onSavePlan, daysOfWeek, setDaysOfWeek, initialPlanUuid, removeExercise} =
         usePlanForm();
     const [isEditMode, setEditMode] = useState(false);
     const {weekDays} = useWeekDays();
@@ -81,14 +81,14 @@ const PlanOverviewPage = ({validationBottomSheetRef, setDayToReassign}) => {
         <View style={style.page}>
             <FlatList
                 data={exercises}
-                keyExtractor={(_, index) => index.toString()}
+                keyExtractor={item => item.uuid}
                 renderItem={({item, index}) => (
                     <NewExerciseBar
                         index={index + 1}
                         exercise={item}
                         onPress={() => goToEditor(item)}
                         isEditMode={isEditMode}
-                        onDelete={() => removeExerciseByIndex(item)}
+                        onDelete={() => removeExercise(item.uuid)}
                     />
                 )}
                 ListHeaderComponent={header}

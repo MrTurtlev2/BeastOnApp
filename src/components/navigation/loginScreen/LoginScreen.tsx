@@ -1,6 +1,6 @@
 import {useTranslation} from 'react-i18next';
 import Layout from '../../common/layout/Layout';
-import {View} from 'react-native';
+import {Pressable, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import LayoutScroll from '../../common/layoutScroll/LayoutScroll';
 import CustomButton from '../../common/cuctomBtn/CustomButton';
@@ -14,9 +14,6 @@ import LottiePowerButton from '../../common/lottiePowerButton/LottiePowerButton'
 import ClawTitle from '../../common/clawTitle/ClawTitle';
 import {IUserLoginState} from '../../../interfaces/userInterface';
 import Separator from '../../common/separator/Separator';
-import CircleBtn from '../../common/CircleBtn/CircleBtn';
-import CustomIcon from '../../common/customIcon/CustomIcon';
-import {Colors} from '../../../constants/Colors';
 import {useAppNavigation} from '../../../constants/NavigationInterface';
 import {style} from './Style';
 import {fetchTrainingPlans} from '../../../api/TrainingShedule';
@@ -79,8 +76,8 @@ export default function LoginScreen() {
                         value={userLogin}
                         onChangeText={setUserLogin}
                         placeholder={t('email')}
-                        iconName={'email'}
-                        iconFont={IconFontEnum.MaterialIcons}
+                        iconName={'mail'}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="username"
                         autoComplete="username"
                         keyboardType="email-address"
@@ -91,24 +88,21 @@ export default function LoginScreen() {
                         onChangeText={setUserPassword}
                         placeholder={t('password')}
                         iconName={'lock'}
-                        iconFont={IconFontEnum.MaterialIcons}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="password"
                         autoComplete="password"
                         secureTextEntry
                         importantForAutofill={'yes'}
                     />
                     <LottiePowerButton onPress={onLogin} ref={powerBtnRef} isLoading={isLoginLoading} style={style.powerBtn} />
-                    <Separator text={t('loginBy')} />
-                    <CircleBtn
-                        onPress={onGoogleLogin}
-                        icon={<CustomIcon name="google" font={IconFontEnum.FontAwesome} size={30} color={Colors.white} />}
-                        size={68}
-                        bgColor={Colors.cardGrey}
-                        borderColor={Colors.borderGrey}
-                        isLoading={isGoogleLoading}
-                        accessibilityLabel={`${t('loginBy')} Google`}
-                    />
-                    <CustomButton onPress={() => navigation.navigate('Register')} text={t('register')} type="text" />
+                    <Separator text={t('or')} />
+                    <CustomButton onPress={onGoogleLogin} text={t('continueWithGoogle')} type="google" isLoading={isGoogleLoading} />
+                    <View style={style.spacer} />
+                    <Pressable onPress={() => navigation.navigate('Register')} accessibilityRole="button" style={style.registerBtn}>
+                        <Text style={style.registerText}>
+                            {t('noAccount')} <Text style={style.registerLink}>{t('register')}</Text>
+                        </Text>
+                    </Pressable>
                 </View>
             </LayoutScroll>
         </Layout>

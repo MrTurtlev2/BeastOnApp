@@ -56,6 +56,7 @@ const ComponentsLibraryScreen = () => {
                         <CustomButton onPress={() => null} text="special-claw" type="special-claw" />
                         <CustomButton onPress={() => null} text="special-timer" type="special-timer" />
                         <CustomButton onPress={() => null} text="text" type="text" />
+                        <CustomButton onPress={() => null} text="google" type="google" />
                     </Section>
 
                     <Section title="CustomInput">
@@ -63,15 +64,15 @@ const ComponentsLibraryScreen = () => {
                             value={email}
                             onChangeText={setEmail}
                             placeholder="z ikoną"
-                            iconName="email"
-                            iconFont={IconFontEnum.MaterialIcons}
+                            iconName="mail"
+                            iconFont={IconFontEnum.Feather}
                         />
                         <CustomInput
                             value={password}
                             onChangeText={setPassword}
                             placeholder="secureTextEntry"
                             iconName="lock"
-                            iconFont={IconFontEnum.MaterialIcons}
+                            iconFont={IconFontEnum.Feather}
                             secureTextEntry
                         />
                         <CustomInput value={email} onChangeText={setEmail} placeholder="bez ikony" />
@@ -87,13 +88,6 @@ const ComponentsLibraryScreen = () => {
                                 icon={<CustomIcon name="plus" font={IconFontEnum.Entypo} size={28} />}
                                 bgColor={Colors.borderGrey}
                                 size={52}
-                            />
-                            <CircleBtn
-                                onPress={() => null}
-                                icon={<CustomIcon name="google" font={IconFontEnum.FontAwesome} size={30} color={Colors.white} />}
-                                bgColor={Colors.cardGrey}
-                                borderColor={Colors.borderGrey}
-                                size={68}
                             />
                         </View>
                     </Section>
@@ -125,7 +119,7 @@ const ComponentsLibraryScreen = () => {
 
                     <Section title="ExerciseBar">
                         <ExerciseBar
-                            exercise={{name: 'Wyciskanie leżąc', sets: [{weight: 60, repetitions: 8}]}}
+                            exercise={{uuid: '1', name: 'Wyciskanie leżąc', sets: [{weight: 60, repetitions: 8}]}}
                             index={1}
                             onPress={() => null}
                         />

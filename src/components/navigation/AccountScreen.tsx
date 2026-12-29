@@ -49,7 +49,7 @@ const AccountScreen = () => {
             <View style={[styles.content, {paddingTop: insets.top + 80, paddingBottom: insets.bottom + 18}]}>
                 <Text style={styles.title}>{t('myAccount')}</Text>
                 <View style={styles.card}>
-                    <CustomIcon name="email" font={IconFontEnum.MaterialIcons} color={Colors.lightPink} />
+                    <CustomIcon name="mail" font={IconFontEnum.Feather} color={Colors.lightPink} />
                     <View style={styles.cardText}>
                         <Text style={styles.label}>{t('email')}</Text>
                         <Text style={styles.email} numberOfLines={1}>

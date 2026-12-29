@@ -65,6 +65,15 @@ export const styles = StyleSheet.create({
         borderColor: Colors.pink,
         backgroundColor: Colors.bgGrey,
     },
+    googleMain: {
+        ...button,
+        flexDirection: 'row',
+        gap: 12,
+        paddingVertical: 8,
+        borderWidth: 1,
+        borderColor: Colors.borderGrey,
+        backgroundColor: Colors.cardGrey,
+    },
     textMain: {
         ...button,
         minHeight: 44,
@@ -86,6 +95,10 @@ export const styles = StyleSheet.create({
         ...text,
         color: Colors.pink,
         fontSize: 18,
+    },
+    googleText: {
+        ...text,
+        color: Colors.white,
     },
     textOnly: {
         ...text,

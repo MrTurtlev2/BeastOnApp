@@ -30,6 +30,8 @@ export const styles = StyleSheet.create({
         width: 400,
         height: 400,
         backgroundColor: 'transparent',
+    },
+    lottieWrapper: {
         position: 'absolute',
         zIndex: 1,
         left: -150,

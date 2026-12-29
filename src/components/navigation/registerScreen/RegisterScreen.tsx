@@ -83,8 +83,8 @@ const RegisterScreen = () => {
                         value={userEmail}
                         onChangeText={setUserEmail}
                         placeholder={t('email')}
-                        iconName={'email'}
-                        iconFont={IconFontEnum.MaterialIcons}
+                        iconName={'mail'}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="username"
                         autoComplete="username"
                         keyboardType="email-address"
@@ -95,7 +95,7 @@ const RegisterScreen = () => {
                         onChangeText={setUserPassword}
                         placeholder={t('password')}
                         iconName={'lock'}
-                        iconFont={IconFontEnum.MaterialIcons}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="password"
                         autoComplete="password"
                         secureTextEntry
@@ -106,7 +106,7 @@ const RegisterScreen = () => {
                         onChangeText={setUserRepeatedPassword}
                         placeholder={t('repeatPassword')}
                         iconName={'lock'}
-                        iconFont={IconFontEnum.MaterialIcons}
+                        iconFont={IconFontEnum.Feather}
                         textContentType="password"
                         autoComplete="password"
                         secureTextEntry

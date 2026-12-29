@@ -7,16 +7,26 @@ import {mmkvStorage} from './mmkvStorage';
 import Reactotron from './ReactotronConfig';
 import outboxSlice from './outboxSlice';
 import currentTrainingReducer from './currentTrainingSlice';
+import {withExerciseUuids} from '../helpers/exerciseUuid';
 import settingsReducer from './settingsSlice';
 
 // v1: sesja treningu ma nowy kształt, więc sesja zapisana przez starszą wersję aplikacji jest odrzucana
+// v2: ćwiczenia mają uuid
 const migrations = {
     1: (state: any) => ({...state, currentTraining: {session: null}}),
+    2: (state: any) => ({
+        ...state,
+        currentTraining: {session: null},
+        trainingPlans: state.trainingPlans && {
+            ...state.trainingPlans,
+            trainingPlans: withExerciseUuids(state.trainingPlans.trainingPlans ?? []),
+        },
+    }),
 };
 
 const persistConfig = {
     key: 'root',
-    version: 1,
+    version: 2,
     migrate: createMigrate(migrations),
     storage: mmkvStorage,
     whitelist: ['user', 'trainingPlans', 'outbox', 'currentTraining', 'settings'],

@@ -54,8 +54,8 @@ const CustomInput = ({
                     accessibilityRole="button"
                     accessibilityLabel={t(isSecureTextEntry ? 'showPassword' : 'hidePassword')}>
                     <CustomIcon
-                        name={isSecureTextEntry ? 'eye' : 'eye-with-line'}
-                        font={IconFontEnum.Entypo}
+                        name={isSecureTextEntry ? 'eye' : 'eye-off'}
+                        font={IconFontEnum.Feather}
                         size={24}
                         color={Colors.lightPink}
                     />

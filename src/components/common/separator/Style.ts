@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
         backgroundColor: Colors.borderGrey,
     },
     separatorText: {
-        fontSize: 15,
+        fontSize: 14,
         fontFamily: Fonts.regular,
         color: Colors.mutedText,
     },

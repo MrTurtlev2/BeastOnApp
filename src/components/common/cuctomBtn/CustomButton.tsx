@@ -5,7 +5,15 @@ import CustomIcon from '../customIcon/CustomIcon';
 import {IconFontEnum} from '../../../constants/interfaces';
 import ClawMarksSvg from '../../../assets/images/svg/common/ClawMarksSvg';
 
-type CustomButtonTypes = 'primary' | 'secondary' | 'secondary-add' | 'secondary-remove' | 'text' | 'special-claw' | 'special-timer';
+type CustomButtonTypes =
+    | 'primary'
+    | 'secondary'
+    | 'secondary-add'
+    | 'secondary-remove'
+    | 'text'
+    | 'special-claw'
+    | 'special-timer'
+    | 'google';
 
 interface ICustomButton {
     onPress: () => void;
@@ -24,6 +32,7 @@ const buttonStyle = {
     'secondary-add': styles.secondaryAdd,
     'secondary-remove': styles.secondaryAdd,
     text: styles.textMain,
+    google: styles.googleMain,
 };
 const textStyle = {
     primary: styles.primaryText,
@@ -33,6 +42,7 @@ const textStyle = {
     'secondary-add': styles.secondaryText,
     'secondary-remove': styles.secondaryText,
     text: styles.textOnly,
+    google: styles.googleText,
 };
 
 const CustomButton = ({onPress, text, type = 'primary', style, isLoading, disabled = false}: ICustomButton) => {
@@ -50,6 +60,9 @@ const CustomButton = ({onPress, text, type = 'primary', style, isLoading, disabl
                 <View style={{height: 30, width: 30}}>
                     <ClawMarksSvg size={80} rotateType={type} style={{position: 'absolute', left: -45, top: -28, opacity: 0.8}} />
                 </View>
+            )}
+            {type === 'google' && !isLoading && (
+                <CustomIcon name={'google'} font={IconFontEnum.FontAwesome} color={Colors.white} size={22} />
             )}
             {isLoading ? (
                 <ActivityIndicator color={Colors.white} size={'large'} />

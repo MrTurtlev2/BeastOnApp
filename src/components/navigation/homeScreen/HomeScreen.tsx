@@ -53,7 +53,7 @@ export default function HomeScreen() {
         isToday(trainingSession.startedAt) &&
         !isTrainingDone(trainingSession) &&
         trainingSession.exercises.length === planForToday.exercises.length &&
-        trainingSession.exercises.every((exercise, index) => exercise.name === planForToday.exercises[index].name);
+        trainingSession.exercises.every((exercise, index) => exercise.uuid === planForToday.exercises[index].uuid);
 
     const navigateToExercise = (currentExerciseIndex: number) => {
         dispatch(
@@ -142,7 +142,7 @@ export default function HomeScreen() {
             </View>
             <FlatList
                 data={planForToday?.exercises ?? []}
-                keyExtractor={(_, index) => index.toString()}
+                keyExtractor={item => item.uuid}
                 renderItem={({item, index}) => <ExerciseBar exercise={item} index={index + 1} onPress={() => navigateToExercise(index)} />}
                 ListEmptyComponent={
                     <HomeEmptyListComponent

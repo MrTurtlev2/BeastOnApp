@@ -40,6 +40,7 @@ export type IExerciseSet = {
 };
 
 export type IExercise = {
+    uuid: string;
     name: string;
     sets: IExerciseSet[];
 };
@@ -83,7 +84,6 @@ export interface ICircleBtn {
     isLoading?: boolean;
     textColor?: string;
     bgColor?: string;
-    borderColor?: string;
     size?: number;
     textSize?: number;
     accessibilityLabel?: string;

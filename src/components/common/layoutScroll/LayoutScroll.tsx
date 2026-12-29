@@ -50,6 +50,7 @@ const style = StyleSheet.create({
         flex: 1,
     },
     contentContainerStyle: {
+        flexGrow: 1,
         paddingHorizontal: 20,
         paddingBottom: 50,
     },
