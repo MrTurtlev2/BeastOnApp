@@ -1,8 +1,8 @@
-import {createNavigationContainerRef} from '@react-navigation/native';
+import {createNavigationContainerRef, ParamListBase} from '@react-navigation/native';
 import store from '../../store';
 import {getBreakMsLeft, isExerciseDone} from '../../store/currentTrainingSlice';
 
-export const navigationRef = createNavigationContainerRef();
+export const navigationRef = createNavigationContainerRef<ParamListBase>();
 
 type NotificationData = {[key: string]: string | number | object | undefined};
 

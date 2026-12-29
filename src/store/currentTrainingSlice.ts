@@ -51,6 +51,14 @@ export const getNextExerciseIndex = (session: CurrentTrainingSession) => {
     return indexesInOrder.find(index => !isExerciseDone(session, index)) ?? currentExerciseIndex;
 };
 
+export const getNextSet = (session: CurrentTrainingSession) => {
+    const {currentExerciseIndex, exercises, completedSets} = session;
+    const exerciseIndex = isExerciseDone(session, currentExerciseIndex) ? getNextExerciseIndex(session) : currentExerciseIndex;
+    const {name, sets} = exercises[exerciseIndex];
+    const setIndex = Math.min(completedSets[exerciseIndex], sets.length - 1);
+    return {exerciseName: name, set: sets[setIndex], setNumber: setIndex + 1, setsCount: sets.length};
+};
+
 const currentTrainingSlice = createSlice({
     name: 'currentTraining',
     initialState,

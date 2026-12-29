@@ -3,7 +3,7 @@ import {NavigationContainer, Theme} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {useSelector} from 'react-redux';
 import {useEffect} from 'react';
-import notifee, {EventType} from '@notifee/react-native';
+import notifee from '@notifee/react-native';
 import {RootState} from '../../store';
 import HomeScreen from './homeScreen/HomeScreen';
 import CustomDrawer from './CustomDrawer';
@@ -11,7 +11,7 @@ import RegisterScreen from './registerScreen/RegisterScreen';
 import MotivationScreen from './motivationScreen/MotivationScreen';
 import LoginScreen from './loginScreen/LoginScreen';
 import {navigateFromNotification, navigationRef, processPendingNotificationNavigation} from './RootNavigation';
-import {handleAddBreakTimeAction} from './breakScreen/breakTimerNotificationActions';
+import {handleNotificationEvent} from './breakScreen/breakTimerNotificationActions';
 import {Colors} from '../../constants/Colors';
 import AddPlanScreen from './addPlanScreen/AddPlanScreen';
 import ExerciseScreen from './exerciseScreen/ExerciseScreen';
@@ -125,14 +125,7 @@ const RootAppNavigator = () => {
 
 export default function AppNavigator() {
     useEffect(() => {
-        const unsubscribe = notifee.onForegroundEvent(({type, detail}) => {
-            if (type === EventType.ACTION_PRESS && detail.pressAction?.id === 'add_30s') {
-                handleAddBreakTimeAction();
-            }
-            if (type === EventType.PRESS) {
-                navigateFromNotification(detail.notification?.data);
-            }
-        });
+        const unsubscribe = notifee.onForegroundEvent(handleNotificationEvent);
 
         notifee.getInitialNotification().then(initialNotification => {
             navigateFromNotification(initialNotification?.notification.data);

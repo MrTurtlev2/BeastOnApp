@@ -1,9 +1,10 @@
 import {ReactNode} from 'react';
 import {style} from './Style';
 import {Text, TouchableOpacity, View} from 'react-native';
-import {IconFontEnum, IExercise, IExerciseSet} from '../../../../../constants/interfaces';
+import {IconFontEnum, IExercise} from '../../../../../constants/interfaces';
 import CustomIcon from '../../../../common/customIcon/CustomIcon';
 import {Colors} from '../../../../../constants/Colors';
+import {formatSets} from '../../../../../helpers/formatSets';
 import {usePlural} from '../../../../../hooks/usePlural';
 
 interface IExerciseBar {
@@ -12,15 +13,6 @@ interface IExerciseBar {
     onPress: () => void;
     rightElement?: ReactNode;
 }
-
-const formatRange = (values: number[]) => {
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    return min === max ? `${min}` : `${min}–${max}`;
-};
-
-const formatSets = (sets: IExerciseSet[]) =>
-    `${formatRange(sets.map(set => set.weight))} kg × ${formatRange(sets.map(set => set.repetitions))}`;
 
 const ExerciseBar = ({exercise, index, onPress, rightElement}: IExerciseBar) => {
     const plural = usePlural();
