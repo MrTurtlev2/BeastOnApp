@@ -12,14 +12,12 @@ const getPluralForm = (count: number, language: string) => {
     return isFew ? 'Few' : 'Many';
 };
 
-/** Sam rzeczownik w dobrej formie, np. "serie" */
 export function usePluralNoun() {
     const {t, i18n} = useTranslation();
 
     return (noun: PluralNoun, count: number) => t(`${noun}${getPluralForm(count, i18n.language)}`);
 }
 
-/** Liczba z rzeczownikiem, np. "3 serie" */
 export function usePlural() {
     const pluralNoun = usePluralNoun();
 

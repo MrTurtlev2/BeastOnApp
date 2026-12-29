@@ -2,7 +2,7 @@ import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 import type {AppLanguage} from '../language/i18n';
 
 interface ISettingsState {
-    language: AppLanguage | null; // null = język systemu
+    language: AppLanguage | null;
 }
 
 const initialState: ISettingsState = {

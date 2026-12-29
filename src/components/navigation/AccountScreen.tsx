@@ -15,8 +15,8 @@ import CustomIcon from '../common/customIcon/CustomIcon';
 import SegmentedControl from '../common/segmentedControl/SegmentedControl';
 import {IconFontEnum} from '../../constants/interfaces';
 import CustomBottomSheet from '../common/bottomSheet/CustomBottomSheet';
-import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet';
-import {baseText} from '../../constants/GlobalStyles';
+import BottomSheetContent from '../common/bottomSheet/BottomSheetContent';
+import BottomSheet from '@gorhom/bottom-sheet';
 
 const LANGUAGES: {value: AppLanguage; label: string}[] = [
     {value: 'pl', label: 'Polski'},
@@ -67,11 +67,10 @@ const AccountScreen = () => {
                 <CustomButton onPress={() => confirmSheetRef.current?.expand()} text={t('removeAccount')} type={'secondary-remove'} />
             </View>
             <CustomBottomSheet ref={confirmSheetRef}>
-                <BottomSheetView style={styles.sheet}>
-                    <Text style={styles.confirmMsg}>{t('confirmRemoveAccountMsg')}</Text>
+                <BottomSheetContent message={t('confirmRemoveAccountMsg')}>
                     <CustomButton onPress={removeAccount} text={t('confirmRemove')} isLoading={isRemoving} />
                     <CustomButton onPress={() => confirmSheetRef.current?.close()} text={t('cancel')} type={'secondary'} />
-                </BottomSheetView>
+                </BottomSheetContent>
             </CustomBottomSheet>
         </Layout>
     );
@@ -116,14 +115,5 @@ const styles = StyleSheet.create({
     },
     spacer: {
         flex: 1,
-    },
-    sheet: {
-        paddingBottom: 50,
-        paddingHorizontal: 10,
-    },
-    confirmMsg: {
-        ...baseText,
-        textAlign: 'center',
-        marginVertical: 10,
     },
 });

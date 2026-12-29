@@ -1,5 +1,6 @@
 import React from 'react';
 import {Text, View} from 'react-native';
+import Animated from 'react-native-reanimated';
 import {useTranslation} from 'react-i18next';
 import {style} from './Style';
 import {IconFontEnum, IHomeEmptyListComponent} from '../../../../../constants/interfaces';
@@ -8,17 +9,18 @@ import ActionCard from './elements/ActionCard';
 import EmptyPlansNotice from './elements/EmptyPlansNotice';
 import CustomIcon from '../../../../common/customIcon/CustomIcon';
 import {Colors} from '../../../../../constants/Colors';
+import {getSlideEntering} from '../../../../../helpers/animations';
 
-const HomeEmptyListComponent = ({onCreatePlan, onAssignPlan, hasNoPlansAtAll, isToday}: IHomeEmptyListComponent) => {
+const HomeEmptyListComponent = ({onCreatePlan, onAssignPlan, hasNoPlansAtAll, isToday, slideDirection}: IHomeEmptyListComponent) => {
     const {t} = useTranslation();
 
     return (
         <View style={style.container}>
-            <View style={style.messageWrapper}>
+            <Animated.View entering={getSlideEntering(slideDirection)} style={style.messageWrapper}>
                 <Text style={style.messageTitle}>{t(isToday ? 'freeToday' : 'freeDay')}</Text>
                 <Text style={style.messageSubtitle}>{t('freeDaySubtitle')}</Text>
-            </View>
-            <View style={style.cardsWrapper}>
+            </Animated.View>
+            <Animated.View entering={getSlideEntering(slideDirection, 1)} style={style.cardsWrapper}>
                 <ActionCard
                     title={t('createNewPlan')}
                     subtitle={t(hasNoPlansAtAll ? 'startTrainingAdventure' : 'createPlanForThisDay')}
@@ -35,7 +37,7 @@ const HomeEmptyListComponent = ({onCreatePlan, onAssignPlan, hasNoPlansAtAll, is
                         renderIcon={() => <ListSvg width={28} height={25} />}
                     />
                 )}
-            </View>
+            </Animated.View>
         </View>
     );
 };

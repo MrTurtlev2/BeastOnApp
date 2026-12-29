@@ -3,8 +3,8 @@ import {IExercise, IExerciseSet} from '../constants/interfaces';
 
 export type CurrentBreak = {
     endsAt: number;
-    duration: number; // sekundy
-    pausedMsLeft: number | null; // null = przerwa trwa
+    duration: number;
+    pausedMsLeft: number | null;
 };
 
 export type CurrentTrainingSession = {
@@ -45,7 +45,6 @@ export const getDoneExercisesCount = (session: CurrentTrainingSession) =>
 
 export const isTrainingDone = (session: CurrentTrainingSession) => getDoneExercisesCount(session) === session.exercises.length;
 
-// Pierwsze niezrobione ćwiczenie po obecnym, a jeśli takich nie ma - od początku planu.
 export const getNextExerciseIndex = (session: CurrentTrainingSession) => {
     const {exercises, currentExerciseIndex} = session;
     const indexesInOrder = exercises.map((_, offset) => (currentExerciseIndex + 1 + offset) % exercises.length);

@@ -18,7 +18,7 @@ export function useWeekDays() {
                 date,
                 dayName: format(date, 'EEEE', {locale}),
                 day: t(`${WEEK_DAYS[i]}Short`),
-                dayAccusative: t(`${WEEK_DAYS[i]}Accusative`), // "na środę"
+                dayAccusative: t(`${WEEK_DAYS[i]}Accusative`),
                 dayOfWeek: i + 1,
             };
         });

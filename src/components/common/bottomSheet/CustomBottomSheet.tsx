@@ -1,8 +1,10 @@
 import {ReactNode, useCallback} from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
+import {LinearGradient} from 'expo-linear-gradient';
 import BottomSheet, {BottomSheetBackgroundProps} from '@gorhom/bottom-sheet';
 import {Colors} from '../../../constants/Colors';
 import CustomBackdrop from './CustomBackdrop';
+import MainMonkey from '../../../assets/images/png/layout/top-center-main-monkey.png';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 interface ICustomBottomSheet {
@@ -11,7 +13,18 @@ interface ICustomBottomSheet {
     snapPoints?: number[] | string[];
 }
 
-const renderBackground = ({style}: BottomSheetBackgroundProps) => <View style={[style, styles.background]} />;
+const renderBackground = ({style}: BottomSheetBackgroundProps) => (
+    <View style={[style, styles.background]}>
+        <Image source={MainMonkey} style={styles.monkey} />
+        <LinearGradient
+            colors={[Colors.bgGrey, `${Colors.bgGrey}00`]}
+            locations={[0.2, 0.75]}
+            start={{x: 0, y: 0}}
+            end={{x: 1, y: 0}}
+            style={StyleSheet.absoluteFill}
+        />
+    </View>
+);
 
 const CustomBottomSheet = ({children, ref, snapPoints}: ICustomBottomSheet) => {
     const renderBackdrop = useCallback((props: any) => <CustomBackdrop animatedIndex={props.animatedIndex} />, []);
@@ -44,8 +57,15 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.bgGrey,
         borderTopLeftRadius: 28,
         borderTopRightRadius: 28,
-        borderTopWidth: 1,
-        borderColor: Colors.borderGrey,
+        overflow: 'hidden',
+    },
+    monkey: {
+        position: 'absolute',
+        top: -14,
+        right: -110,
+        width: 420,
+        height: 635,
+        opacity: 0.7,
     },
     handleIndicator: {
         backgroundColor: '#55555C',

@@ -1,15 +1,15 @@
 import CustomButton from '../../../common/cuctomBtn/CustomButton';
-import {BottomSheetView} from '@gorhom/bottom-sheet';
+import BottomSheetContent from '../../../common/bottomSheet/BottomSheetContent';
 import {useTranslation} from 'react-i18next';
 
 const ExitWithChangesBottomSheet = ({onExitWithSave, onExitWithoutSave, onCancel, isSaveDisabled}) => {
     const {t} = useTranslation();
     return (
-        <BottomSheetView style={{paddingBottom: 50, paddingHorizontal: 10}}>
+        <BottomSheetContent>
             <CustomButton onPress={onExitWithSave} text={t('saveAndExit')} disabled={isSaveDisabled} />
             <CustomButton onPress={onExitWithoutSave} text={t('exitWithoutSaving')} type={'secondary'} />
             <CustomButton onPress={onCancel} text={t('cancel')} type={'secondary'} />
-        </BottomSheetView>
+        </BottomSheetContent>
     );
 };
 export default ExitWithChangesBottomSheet;

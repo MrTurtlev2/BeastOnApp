@@ -47,7 +47,6 @@ const prepareNotifications = async () => {
     });
 };
 
-/** Odlicza przerwę z reduxa i pokazuje jej powiadomienia. Działa, dopóki komponent jest zamontowany. */
 export function useBreakTimer(onFinish?: () => void) {
     const {t} = useTranslation();
     const currentBreak = useAppSelector(state => state.currentTraining.session?.currentBreak ?? null);
@@ -129,7 +128,6 @@ export function useBreakTimer(onFinish?: () => void) {
 
     useEffect(() => {
         isMounted.current = true;
-        // Przerwa skończyła się, gdy ekran był zamknięty
         if (hasFinished.current) onFinishRef.current?.();
 
         prepareNotifications()

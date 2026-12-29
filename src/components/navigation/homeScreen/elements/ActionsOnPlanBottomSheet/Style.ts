@@ -2,10 +2,6 @@ import {StyleSheet} from 'react-native';
 import {Colors} from '../../../../../constants/Colors';
 
 export const style = StyleSheet.create({
-    main: {
-        paddingHorizontal: 20,
-        paddingBottom: 50,
-    },
     container: {
         position: 'relative',
         overflow: 'hidden',

@@ -21,7 +21,8 @@ export const styles = StyleSheet.create({
         backgroundColor: Colors.cardGrey,
         overflow: 'hidden',
     },
-    selectedDay: {
+    selectedBackground: {
+        ...StyleSheet.absoluteFill,
         backgroundColor: Colors.pink,
     },
     dayText: {

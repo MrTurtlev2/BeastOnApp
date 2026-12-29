@@ -40,7 +40,7 @@ const textStyle = {
     'special-claw': styles.primaryText,
     'special-timer': styles.primaryText,
     'secondary-add': styles.secondaryText,
-    'secondary-remove': styles.secondaryText,
+    'secondary-remove': styles.removeText,
     text: styles.textOnly,
     google: styles.googleText,
 };
@@ -54,7 +54,9 @@ const CustomButton = ({onPress, text, type = 'primary', style, isLoading, disabl
             accessibilityState={{disabled}}
             style={[buttonStyle[type], disabled && styles.disabledMain, style]}>
             {type === 'secondary-add' && <CustomIcon name={'plus'} font={IconFontEnum.Entypo} style={{marginBottom: -3, marginRight: 5}} />}
-            {type === 'secondary-remove' && <CustomIcon name={'trash-2'} font={IconFontEnum.Feather} size={20} style={{marginRight: 10}} />}
+            {type === 'secondary-remove' && (
+                <CustomIcon name={'trash-2'} font={IconFontEnum.Feather} color={Colors.lightPink} size={20} style={{marginRight: 10}} />
+            )}
             {type === 'special-timer' && <CustomIcon name={'clock-circle'} font={IconFontEnum.AntDesign} color={Colors.white} size={26} />}
             {type === 'special-claw' && (
                 <View style={{height: 30, width: 30}}>

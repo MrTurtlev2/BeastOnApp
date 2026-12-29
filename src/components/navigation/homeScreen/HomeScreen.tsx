@@ -20,6 +20,8 @@ import KebabMenuSvg from '../../../assets/images/svg/common/KebabMenuSvg';
 import {style} from './Style';
 import {isToday} from 'date-fns';
 import {isTrainingDone, startTraining} from '../../../store/currentTrainingSlice';
+import Animated, {ZoomIn, ZoomOut} from 'react-native-reanimated';
+import {getSlideEntering, SlideDirection} from '../../../helpers/animations';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {usePlural} from '../../../hooks/usePlural';
 
@@ -39,6 +41,18 @@ export default function HomeScreen() {
         return todayIndex === -1 ? 1 : todayIndex + 1;
     });
 
+    const [slideDirection, setSlideDirection] = useState<SlideDirection>('right');
+    const selectedDays = useMemo(() => [selectedDay], [selectedDay]);
+
+    const onSelectDay = useCallback(
+        (day: number) => {
+            if (day === selectedDay) return;
+            setSlideDirection(day > selectedDay ? 'right' : 'left');
+            setSelectedDay(day);
+        },
+        [selectedDay],
+    );
+
     const planForToday = useMemo(() => {
         return trainingPlans.find(item => item.daysOfWeek.includes(selectedDay));
     }, [selectedDay, trainingPlans]);
@@ -46,7 +60,6 @@ export default function HomeScreen() {
     const plannedDays = useMemo(() => trainingPlans.flatMap(plan => plan.daysOfWeek), [trainingPlans]);
     const selectedWeekDay = weekDays[selectedDay - 1];
 
-    // Dzisiejszy, niedokończony trening tego samego planu kontynuujemy zamiast zaczynać od zera
     const canContinueTraining =
         !!trainingSession &&
         trainingSession.planUuid === planForToday?.uuid &&
@@ -127,7 +140,7 @@ export default function HomeScreen() {
             <View style={[style.header, {paddingTop: insets.top + 16}]}>
                 <View style={style.titleWrapper}>
                     {planForToday && (
-                        <>
+                        <Animated.View key={selectedDay} entering={getSlideEntering(slideDirection)}>
                             <Text style={style.planName} numberOfLines={1}>
                                 {planForToday.name}
                             </Text>
@@ -135,19 +148,25 @@ export default function HomeScreen() {
                                 <Text style={style.dayName}>{selectedWeekDay.dayName}</Text>
                                 {` · ${plural('exercises', planForToday.exercises.length)}`}
                             </Text>
-                        </>
+                        </Animated.View>
                     )}
                 </View>
-                <CustomWeekPicker weekDays={weekDays} selectedDays={[selectedDay]} onSelectDay={setSelectedDay} plannedDays={plannedDays} />
+                <CustomWeekPicker weekDays={weekDays} selectedDays={selectedDays} onSelectDay={onSelectDay} plannedDays={plannedDays} />
             </View>
             <FlatList
+                key={selectedDay}
                 data={planForToday?.exercises ?? []}
                 keyExtractor={item => item.uuid}
-                renderItem={({item, index}) => <ExerciseBar exercise={item} index={index + 1} onPress={() => navigateToExercise(index)} />}
+                renderItem={({item, index}) => (
+                    <Animated.View entering={getSlideEntering(slideDirection, index)}>
+                        <ExerciseBar exercise={item} index={index + 1} onPress={() => navigateToExercise(index)} />
+                    </Animated.View>
+                )}
                 ListEmptyComponent={
                     <HomeEmptyListComponent
                         hasNoPlansAtAll={!trainingPlans?.length}
                         isToday={isToday(selectedWeekDay.date)}
+                        slideDirection={slideDirection}
                         onCreatePlan={onCreatePlan}
                         onAssignPlan={openSelectTrainingPanel}
                     />
@@ -156,12 +175,12 @@ export default function HomeScreen() {
                 showsVerticalScrollIndicator={false}
             />
             {planForToday && (
-                <CircleBtn
-                    onPress={() => onPlanActionsRef.current.expand()}
-                    size={64}
-                    icon={<KebabMenuSvg width={7} height={25} />}
-                    customStyle={[style.moreOptionsBtn, {bottom: insets.bottom + 24}]}
-                />
+                <Animated.View
+                    entering={ZoomIn.duration(180)}
+                    exiting={ZoomOut.duration(120)}
+                    style={[style.moreOptionsBtn, {bottom: insets.bottom + 24}]}>
+                    <CircleBtn onPress={() => onPlanActionsRef.current.expand()} size={64} icon={<KebabMenuSvg width={7} height={25} />} />
+                </Animated.View>
             )}
             <CustomBottomSheet ref={bottomSheetRef} snapPoints={['70%']}>
                 <TrainingSelectBottomSheet

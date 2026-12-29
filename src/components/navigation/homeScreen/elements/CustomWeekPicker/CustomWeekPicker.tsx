@@ -1,5 +1,6 @@
 import {memo} from 'react';
 import {Text, TouchableOpacity, View} from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import {styles} from './Style';
 import StripedOverlay from '../../../../../assets/images/svg/common/StripedOverlay';
@@ -12,6 +13,8 @@ interface ICustomWeekPicker {
     occupiedDays?: number[];
     plannedDays?: number[];
 }
+
+const selectionTransition = {transitionProperty: 'opacity', transitionDuration: 200} as const;
 
 const CustomWeekPicker = ({weekDays, selectedDays, onSelectDay, occupiedDays, plannedDays}: ICustomWeekPicker) => {
     return (
@@ -27,7 +30,8 @@ const CustomWeekPicker = ({weekDays, selectedDays, onSelectDay, occupiedDays, pl
                         accessibilityRole="button"
                         accessibilityLabel={item.dayName}
                         accessibilityState={{selected: isSelected}}
-                        style={[styles.day, isSelected && styles.selectedDay]}>
+                        style={styles.day}>
+                        <Animated.View style={[styles.selectedBackground, selectionTransition, {opacity: isSelected ? 1 : 0}]} />
                         {isOccupied && <StripedOverlay />}
                         <Text style={styles.dayText}>{item.day}</Text>
                         <View style={[styles.dot, isPlanned && styles.plannedDot, isPlanned && isSelected && styles.selectedDot]} />

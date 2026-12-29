@@ -96,6 +96,10 @@ export const styles = StyleSheet.create({
         color: Colors.pink,
         fontSize: 18,
     },
+    removeText: {
+        ...text,
+        color: Colors.lightPink,
+    },
     googleText: {
         ...text,
         color: Colors.white,

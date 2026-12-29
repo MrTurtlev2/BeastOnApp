@@ -1,9 +1,12 @@
-import {ReactNode, useState} from 'react';
+import {ReactNode, useRef, useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Layout from '../common/layout/Layout';
 import LayoutScroll from '../common/layoutScroll/LayoutScroll';
 import CustomButton from '../common/cuctomBtn/CustomButton';
+import CustomBottomSheet from '../common/bottomSheet/CustomBottomSheet';
+import BottomSheetContent from '../common/bottomSheet/BottomSheetContent';
+import BottomSheet from '@gorhom/bottom-sheet';
 import CustomInput from '../common/customInput/CustomInput';
 import CustomIcon from '../common/customIcon/CustomIcon';
 import CircleBtn from '../common/CircleBtn/CircleBtn';
@@ -41,6 +44,7 @@ const ComponentsLibraryScreen = () => {
     const [segment, setSegment] = useState('a');
     const [selectedDay, setSelectedDay] = useState(1);
     const {weekDays} = useWeekDays();
+    const sheetRef = useRef<BottomSheet>(null);
 
     return (
         <Layout hasBurger bgImageType="none">
@@ -57,6 +61,10 @@ const ComponentsLibraryScreen = () => {
                         <CustomButton onPress={() => null} text="special-timer" type="special-timer" />
                         <CustomButton onPress={() => null} text="text" type="text" />
                         <CustomButton onPress={() => null} text="google" type="google" />
+                    </Section>
+
+                    <Section title="CustomBottomSheet">
+                        <CustomButton onPress={() => sheetRef.current?.expand()} text="otwórz" type="secondary" />
                     </Section>
 
                     <Section title="CustomInput">
@@ -178,6 +186,12 @@ const ComponentsLibraryScreen = () => {
                     </Section>
                 </View>
             </LayoutScroll>
+            <CustomBottomSheet ref={sheetRef}>
+                <BottomSheetContent message="BottomSheetContent">
+                    <CustomButton onPress={() => sheetRef.current?.close()} text="primary" />
+                    <CustomButton onPress={() => sheetRef.current?.close()} text="secondary-remove" type="secondary-remove" />
+                </BottomSheetContent>
+            </CustomBottomSheet>
         </Layout>
     );
 };

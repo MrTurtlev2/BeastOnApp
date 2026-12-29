@@ -1,3 +1,4 @@
+import type {SlideDirection} from '../helpers/animations';
 import {KeyboardTypeOptions, StyleProp, TextInputProps, TextStyle, ViewStyle} from 'react-native';
 
 export enum IconFontEnum {
@@ -64,6 +65,7 @@ export interface IHomeEmptyListComponent {
     onAssignPlan: () => void;
     hasNoPlansAtAll: boolean;
     isToday: boolean;
+    slideDirection: SlideDirection;
 }
 
 export interface ILottiePowerButtonRef {
