@@ -12,6 +12,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import CustomInput from '../../common/customInput/CustomInput';
 import LottiePowerButton from '../../common/lottiePowerButton/LottiePowerButton';
 import CustomButton from '../../common/cuctomBtn/CustomButton';
+import Separator from '../../common/separator/Separator';
 import {styles} from './Style';
 import ClawTitle from '../../common/clawTitle/ClawTitle';
 import {useRegistrationForm} from './hooks/useRegistrationForm';
@@ -27,6 +28,7 @@ const RegisterScreen = () => {
     const [userEmail, setUserEmail] = useState<string>('');
     const [userPassword, setUserPassword] = useState<string>('');
     const [userRepeatedPassword, setUserRepeatedPassword] = useState<string>('');
+    const [isGoogleLoading, setGoogleLoading] = useState<boolean>(false);
     const powerBtnRef = useRef<ILottiePowerButtonRef>(null);
 
     const formValidator = useRegistrationForm(userEmail, userPassword, userRepeatedPassword);
@@ -63,7 +65,10 @@ const RegisterScreen = () => {
     };
 
     const onGoogleLogin = async () => {
+        if (isGoogleLoading) return;
+        setGoogleLoading(true);
         handleGoogleLogin().then(res => {
+            setGoogleLoading(false);
             if (!res) return;
             setUserData(res);
         });
@@ -123,7 +128,8 @@ const RegisterScreen = () => {
                     </View>
 
                     <LottiePowerButton onPress={onRegister} ref={powerBtnRef} style={styles.powerBtn} />
-                    <CustomButton onPress={onGoogleLogin} text={t('registerWithGoogle')} type="text" />
+                    <Separator text={t('or')} />
+                    <CustomButton onPress={onGoogleLogin} text={t('continueWithGoogle')} type="google" isLoading={isGoogleLoading} />
                 </View>
             </LayoutScroll>
         </Layout>
